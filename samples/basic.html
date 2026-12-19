@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Rohan weds Priya — 12 March 2027 | Wedding Invitation</title>
+<meta name="description" content="Rohan Desai weds Priya Patel — Friday, 12 March 2027, Ayodhya. Haldi, Wedding & Reception details, countdown, venue and directions." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme: light;
+    --bg:#fdf6e9;
+    --bg-soft:#f7ead0;
+    --card:#fffdf6;
+    --ink:#3d2314;
+    --ink-soft:#7a5c44;
+    --maroon:#7c1d1d;
+    --maroon-deep:#5c1212;
+    --gold:#b8862e;
+    --gold-soft:#d9b264;
+    --line:#e3cfa3;
+    --saffron:#e07b24;
+    --shadow:0 10px 30px rgba(92,18,18,.12);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      color-scheme: dark;
+      --bg:#1d110a;
+      --bg-soft:#291810;
+      --card:#2b1a10;
+      --ink:#f3e3c8;
+      --ink-soft:#c9a87e;
+      --maroon:#e0a458;
+      --maroon-deep:#f0bc72;
+      --gold:#d9a84e;
+      --gold-soft:#a97e35;
+      --line:#573d22;
+      --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Jost",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body.locked{overflow:hidden}
+  h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif}
+  .hindi{font-family:"Tiro Devanagari Hindi",serif}
+  img,svg{display:block;max-width:100%}
+  a,button{min-height:44px}
+  ::selection{background:var(--gold-soft);color:var(--maroon-deep)}
+
+  /* ---------- pattern strip ---------- */
+  .pattern-strip{
+    height:10px;
+    background:repeating-linear-gradient(90deg,var(--maroon) 0 14px,var(--gold) 14px 20px,var(--saffron) 20px 34px,var(--gold) 34px 40px);
+    opacity:.9;
+  }
+
+  /* ---------- GATE / TAP TO ENTER ---------- */
+  #gate{
+    position:fixed;inset:0;z-index:60;
+    background:
+      radial-gradient(120% 60% at 50% -10%, rgba(224,123,36,.28), transparent 60%),
+      linear-gradient(180deg,#fdf3da 0%,#f7e3ba 55%,#efd49e 100%);
+    color:#4a1c10;
+    display:flex;align-items:center;justify-content:center;
+    padding:20px 16px calc(20px + env(safe-area-inset-bottom));
+    transition:transform 1s cubic-bezier(.7,0,.2,1),opacity .8s ease;
+    overflow:hidden;
+  }
+  #gate.open{transform:translateY(-100%);opacity:.4;pointer-events:none}
+  .gate-inner{
+    position:relative;text-align:center;max-width:420px;width:100%;
+    animation:gateIn 1.1s cubic-bezier(.2,.8,.25,1) both;
+  }
+  @keyframes gateIn{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+  /* toran */
+  .toran{display:flex;justify-content:center;gap:7px;margin-bottom:6px}
+  .toran span{
+    width:13px;height:13px;border-radius:50% 50% 50% 4px;transform:rotate(45deg);
+    background:radial-gradient(circle at 35% 35%,#ffb84d,#e07b24 70%);
+    box-shadow:0 2px 5px rgba(124,29,29,.25);
+    animation:sway 3.2s ease-in-out infinite alternate;
+    transform-origin:top center;
+  }
+  .toran span:nth-child(odd){background:radial-gradient(circle at 35% 35%,#ffd97a,#c9972f 70%);animation-delay:.4s}
+  .toran span:nth-child(3n){animation-delay:.8s}
+  @keyframes sway{from{rotate:-4deg}to{rotate:4deg}}
+  .gate-mantra{font-size:15px;letter-spacing:.14em;color:#7c1d1d;font-weight:600;text-transform:uppercase}
+  .gate-om{font-size:40px;color:#7c1d1d;line-height:1.1;margin:6px 0 2px}
+  .gate-arch{
+    margin:14px auto 0;width:min(320px,84vw);
+    filter:drop-shadow(0 14px 22px rgba(92,18,18,.22));
+    animation:zoomSlow 9s ease-in-out infinite alternate;
+  }
+  @keyframes zoomSlow{from{transform:scale(1)}to{transform:scale(1.045)}}
+  .gate-names{font-size:clamp(38px,10vw,52px);font-weight:700;color:#5c1212;line-height:1.05;margin:16px 0 2px}
+  .gate-weds{font-style:italic;font-size:20px;color:#b8862e;font-family:"Cormorant Garamond",serif}
+  .gate-date{letter-spacing:.22em;font-size:13px;font-weight:600;color:#7c1d1d;text-transform:uppercase;margin-top:8px}
+  .gate-place{font-size:14px;color:#7a5c44;margin-top:4px}
+  #enterBtn{
+    margin-top:26px;border:0;cursor:pointer;
+    background:linear-gradient(180deg,#8f2424,#5c1212);
+    color:#ffeec2;font-family:"Jost",sans-serif;font-size:16px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+    padding:16px 38px;border-radius:999px;min-height:54px;
+    box-shadow:0 12px 26px rgba(92,18,18,.35),inset 0 0 0 1px rgba(255,220,150,.5);
+    position:relative;overflow:hidden;
+    animation:pulseBtn 2.2s ease-in-out infinite;
+  }
+  @keyframes pulseBtn{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+  #enterBtn::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(115deg,transparent 30%,rgba(255,240,200,.55) 50%,transparent 70%);
+    transform:translateX(-120%);animation:shine 2.8s ease-in-out infinite;
+  }
+  @keyframes shine{0%,55%{transform:translateX(-120%)}90%,100%{transform:translateX(120%)}}
+  .gate-hint{margin-top:14px;font-size:13px;color:#8a6a4d}
+  .petal{
+    position:absolute;top:-24px;border-radius:60% 0 60% 0;pointer-events:none;opacity:.85;
+    background:linear-gradient(135deg,#f6b352,#e07b24);
+    animation:fall linear infinite;
+  }
+  @keyframes fall{
+    to{transform:translateY(108vh) rotate(320deg)}
+  }
+
+  /* ---------- LAYOUT ---------- */
+  main{max-width:560px;margin:0 auto;padding:0 16px 40px}
+  section{padding:38px 0 6px}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.25,1)}
+  .reveal.in{opacity:1;transform:none}
+  .kicker{
+    text-align:center;letter-spacing:.3em;text-transform:uppercase;
+    font-size:12px;font-weight:600;color:var(--gold);margin:0 0 6px;
+  }
+  .sec-title{
+    text-align:center;font-size:clamp(30px,8vw,38px);font-weight:700;color:var(--maroon);
+    margin:0 0 8px;line-height:1.1;
+  }
+  .divider{display:flex;align-items:center;gap:10px;justify-content:center;margin:10px auto 20px;width:180px}
+  .divider::before,.divider::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold))}
+  .divider::after{background:linear-gradient(90deg,var(--gold),transparent)}
+  .divider i{width:9px;height:9px;background:var(--gold);transform:rotate(45deg);display:block}
+
+  /* ---------- HERO ---------- */
+  .hero{text-align:center;padding-top:26px}
+  .hero-mantra{color:var(--maroon);font-size:17px}
+  .hero-om{font-size:30px;color:var(--gold);margin-top:4px}
+  .temple-wrap{
+    margin:18px auto 4px;width:min(300px,80vw);
+    animation:floaty 6s ease-in-out infinite alternate;
+  }
+  @keyframes floaty{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+  .shubh{
+    letter-spacing:.34em;text-transform:uppercase;font-size:13px;font-weight:600;color:var(--saffron);margin:14px 0 0;
+  }
+  .couple{
+    font-size:clamp(46px,13vw,64px);line-height:1.02;font-weight:700;color:var(--maroon);margin:8px 0 0;
+  }
+  .couple .amp{
+    display:block;font-size:.52em;font-style:italic;font-weight:500;color:var(--gold);margin:2px 0;
+  }
+  .hero-date{
+    margin:16px auto 0;display:inline-block;border:1px solid var(--line);border-radius:999px;
+    padding:9px 20px;background:var(--card);box-shadow:var(--shadow);
+    font-weight:600;letter-spacing:.08em;font-size:15px;color:var(--maroon);
+  }
+  .hero-venue{margin-top:12px;color:var(--ink-soft);font-size:15px}
+  .diya-row{display:flex;justify-content:center;gap:26px;margin-top:20px}
+  .diya{text-align:center}
+  .flame{
+    width:12px;height:20px;margin:0 auto;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
+    background:radial-gradient(circle at 50% 78%,#fff3b0 0 22%,#ffb52e 55%,#e07b24 100%);
+    animation:flick 1.15s ease-in-out infinite alternate;transform-origin:50% 90%;
+  }
+  .diya:nth-child(2) .flame{animation-delay:.35s}
+  .diya:nth-child(3) .flame{animation-delay:.7s}
+  @keyframes flick{from{transform:scale(1) rotate(-2.5deg)}to{transform:scale(1.12,1.2) rotate(2.5deg)}}
+  .bowl{width:38px;height:11px;margin:3px auto 0;background:linear-gradient(180deg,var(--gold-soft),var(--gold));border-radius:0 0 40px 40px}
+
+  /* ---------- CARDS ---------- */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow);padding:24px 20px;position:relative;overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;inset:8px;border:1px dashed var(--line);border-radius:12px;pointer-events:none;
+  }
+  .invite-text{font-size:16.5px;line-height:1.75;text-align:center;color:var(--ink);position:relative}
+  .invite-text .hindi{color:var(--maroon);font-size:18px;display:block;margin-bottom:10px}
+  .invite-names{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:700;color:var(--maroon)}
+  .invite-text p{margin:10px 0}
+  .families{display:flex;gap:12px;margin-top:18px;position:relative}
+  .family{
+    flex:1;text-align:center;background:var(--bg-soft);border:1px solid var(--line);
+    border-radius:12px;padding:14px 8px;
+  }
+  .family small{letter-spacing:.16em;text-transform:uppercase;font-size:11px;color:var(--gold);font-weight:600}
+  .family strong{display:block;font-family:"Cormorant Garamond",serif;font-size:19px;color:var(--maroon);margin-top:4px;line-height:1.25}
+
+  /* ---------- COUNTDOWN ---------- */
+  .count-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .count-box{
+    background:linear-gradient(180deg,var(--card),var(--bg-soft));
+    border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);
+    padding:16px 4px 12px;text-align:center;
+  }
+  .count-num{
+    font-family:"Cormorant Garamond",serif;font-size:clamp(30px,9vw,40px);font-weight:700;color:var(--maroon);line-height:1;
+    display:block;font-variant-numeric:tabular-nums;
+  }
+  .count-num.tick{animation:tickPop .45s ease}
+  @keyframes tickPop{0%{transform:translateY(-4px);opacity:.4}100%{transform:none;opacity:1}}
+  .count-lab{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);font-weight:600;margin-top:6px;display:block}
+  .count-note{text-align:center;color:var(--ink-soft);font-size:14px;margin-top:14px}
+
+  /* ---------- EVENTS ---------- */
+  .event{
+    display:flex;gap:16px;align-items:flex-start;
+    background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+    padding:20px;margin-bottom:14px;position:relative;overflow:hidden;
+  }
+  .event::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,var(--saffron),var(--gold))}
+  .event-icon{
+    flex:0 0 52px;width:52px;height:52px;border-radius:50%;
+    background:var(--bg-soft);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-size:24px;
+  }
+  .event h3{margin:0;font-size:25px;color:var(--maroon);line-height:1.1}
+  .event .when{font-weight:600;color:var(--ink);margin-top:5px;font-size:15px}
+  .event .what{color:var(--ink-soft);font-size:14.5px;line-height:1.55;margin-top:4px}
+  .event .tag{
+    display:inline-block;margin-top:9px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--maroon);background:var(--bg-soft);border:1px solid var(--line);border-radius:999px;padding:4px 11px;
+  }
+
+  /* ---------- MUSIC ---------- */
+  .music-card{text-align:center}
+  .music-card h3{font-size:26px;color:var(--maroon);margin:2px 0 4px}
+  .music-meta{color:var(--ink-soft);font-size:14.5px;line-height:1.6;position:relative}
+  .music-meta strong{color:var(--ink)}
+  #playBtn{
+    margin-top:16px;border:0;cursor:pointer;position:relative;
+    display:inline-flex;align-items:center;gap:11px;
+    background:linear-gradient(180deg,#8f2424,#5c1212);color:#ffeec2;
+    font-family:"Jost",sans-serif;font-weight:600;font-size:15.5px;letter-spacing:.05em;
+    padding:13px 26px;border-radius:999px;min-height:52px;
+    box-shadow:0 10px 22px rgba(92,18,18,.3);
+  }
+  #playBtn .tri{
+    width:0;height:0;border-left:13px solid #ffeec2;border-top:8px solid transparent;border-bottom:8px solid transparent;
+  }
+  .video-frame{
+    position:relative;margin-top:18px;border-radius:12px;overflow:hidden;
+    aspect-ratio:16/9;background:#000;display:none;
+  }
+  .video-frame.show{display:block;animation:gateIn .6s ease both}
+  .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .music-note{font-size:12.5px;color:var(--ink-soft);margin-top:12px;position:relative}
+
+  /* ---------- VENUE & ACTIONS ---------- */
+  .venue-card{text-align:center}
+  .venue-name{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:700;color:var(--maroon);line-height:1.2;position:relative}
+  .venue-addr{color:var(--ink-soft);font-size:15px;line-height:1.65;margin-top:8px;position:relative}
+  .btn-row{display:flex;flex-direction:column;gap:11px;margin-top:20px;position:relative}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    text-decoration:none;font-weight:600;font-size:15.5px;border-radius:999px;
+    padding:13px 20px;min-height:52px;transition:transform .15s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-map{background:linear-gradient(180deg,#8f2424,#5c1212);color:#ffeec2;box-shadow:0 10px 22px rgba(92,18,18,.28)}
+  .btn-wa{background:#1faa55;color:#fff;box-shadow:0 10px 22px rgba(31,170,85,.28)}
+  .btn-cal{background:var(--card);color:var(--maroon);border:1.5px solid var(--gold)}
+  .btn svg{flex:0 0 auto}
+
+  footer{
+    text-align:center;padding:34px 16px calc(28px + env(safe-area-inset-bottom));
+    color:var(--ink-soft);font-size:14px;
+  }
+  footer .hash{font-family:"Cormorant Garamond",serif;font-size:23px;color:var(--maroon);font-weight:700}
+  footer .blessing{margin-top:6px}
+  .pkg-tag{
+    display:inline-block;margin-top:14px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    border:1px solid var(--line);border-radius:999px;padding:5px 13px;color:var(--ink-soft);background:var(--card);
+  }
+
+  /* floating music button */
+  #musicFab{
+    position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;
+    width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,230,170,.6);cursor:pointer;
+    background:linear-gradient(180deg,#8f2424,#5c1212);color:#ffeec2;font-size:22px;
+    box-shadow:0 12px 26px rgba(92,18,18,.4);
+    display:none;align-items:center;justify-content:center;
+  }
+  #musicFab.show{display:flex;animation:gateIn .6s ease both}
+  #musicFab.playing{animation:spinDisc 3.5s linear infinite}
+  @keyframes spinDisc{to{transform:rotate(360deg)}}
+
+  @media (min-width:640px){
+    .btn-row{flex-direction:row;flex-wrap:wrap}
+    .btn-row .btn{flex:1 1 30%}
+    main{padding:0 20px 48px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+    html{scroll-behavior:auto}
+  }
+</style>
+
+<style id="dm-protect-css">
+html{-webkit-touch-callout:none}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
+.dm-watermark{position:fixed;inset:-20%;z-index:2147483000;pointer-events:none;display:flex;flex-wrap:wrap;align-content:space-around;justify-content:space-around;transform:rotate(-24deg);opacity:.16}
+.dm-watermark span{font:800 26px/1.4 system-ui,sans-serif;letter-spacing:4px;color:#7a5b12;text-shadow:0 1px 0 #fff;margin:46px 30px;white-space:nowrap}
+.dm-sample-badge{position:fixed;left:12px;bottom:12px;z-index:2147483001;pointer-events:none;background:rgba(15,33,67,.88);color:#f6e27a;font:700 12px/1 system-ui,sans-serif;letter-spacing:1.5px;padding:9px 13px;border-radius:999px;border:1px solid rgba(246,226,122,.6)}
+@media print{body{display:none!important}}
+</style>
+</head>
+<body class="locked">
+
+<!-- ================= GATE ================= -->
+<div id="gate" role="dialog" aria-label="Wedding invitation entry">
+  <div class="gate-inner">
+    <div class="toran" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="gate-om hindi">ॐ</div>
+    <div class="gate-mantra hindi">॥ श्री गणेशाय नमः ॥</div>
+
+    <!-- Ram Mandir illustration -->
+    <svg class="gate-arch" viewBox="0 0 320 190" role="img" aria-label="Ram Mandir illustration">
+      <defs>
+        <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#d98e4a"/><stop offset="1" stop-color="#a85a24"/>
+        </linearGradient>
+        <linearGradient id="stone2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#e8a862"/><stop offset="1" stop-color="#bd6f2f"/>
+        </linearGradient>
+      </defs>
+      <circle cx="160" cy="34" r="20" fill="#f4b942" opacity=".55"/>
+      <path d="M160 6 L166 26 L160 21 L154 26 Z" fill="#c22f2f"/>
+      <path d="M160 18 C150 44 146 58 144 74 L176 74 C174 58 170 44 160 18Z" fill="url(#stone2)"/>
+      <path d="M118 40 C111 60 108 70 107 82 L133 82 C132 70 129 58 118 40Z" fill="url(#stone)"/>
+      <path d="M202 40 C213 58 216 70 215 82 L189 82 C190 70 193 60 202 40Z" fill="url(#stone)"/>
+      <rect x="98" y="82" width="124" height="12" rx="3" fill="url(#stone2)"/>
+      <rect x="88" y="94" width="144" height="10" rx="3" fill="url(#stone)"/>
+      <path d="M96 104 h128 v58 H96 Z" fill="url(#stone2)"/>
+      <path d="M160 118 c-11 0 -17 9 -17 20 v24 h34 v-24 c0 -11 -6 -20 -17 -20Z" fill="#5c1212"/>
+      <circle cx="160" cy="146" r="4.5" fill="#ffd97a"/>
+      <rect x="106" y="118" width="13" height="30" rx="6" fill="#7c3c14" opacity=".65"/>
+      <rect x="201" y="118" width="13" height="30" rx="6" fill="#7c3c14" opacity=".65"/>
+      <rect x="80" y="162" width="160" height="9" rx="3" fill="url(#stone)"/>
+      <rect x="66" y="171" width="188" height="9" rx="3" fill="url(#stone2)"/>
+      <g fill="#e07b24"><circle cx="70" cy="188" r="3"/><circle cx="96" cy="188" r="3"/><circle cx="122" cy="188" r="3"/><circle cx="148" cy="188" r="3"/><circle cx="174" cy="188" r="3"/><circle cx="200" cy="188" r="3"/><circle cx="226" cy="188" r="3"/><circle cx="252" cy="188" r="3"/></g>
+    </svg>
+
+    <div class="gate-names serif">Rohan &amp; Priya</div>
+    <div class="gate-weds">are getting married</div>
+    <div class="gate-date">Friday · 12 March 2027</div>
+    <div class="gate-place">Ram Vatika, Ayodhya</div>
+
+    <button id="enterBtn" type="button">Tap to Enter</button>
+    <div class="gate-hint">Tap karke nimantran kholein — song bhi bajega 🙏</div>
+  </div>
+</div>
+
+<div class="pattern-strip" aria-hidden="true"></div>
+
+<main id="invitation" aria-hidden="true">
+
+  <!-- ================= 1. NAMES / HERO ================= -->
+  <section class="hero reveal">
+    <div class="hero-mantra hindi">॥ श्री गणेशाय नमः ॥</div>
+    <div class="hero-om hindi" aria-hidden="true">ॐ</div>
+    <div class="temple-wrap" aria-hidden="true">
+      <svg viewBox="0 0 320 190" role="img" aria-label="Ram Mandir">
+        <path d="M160 6 L166 26 L160 21 L154 26 Z" fill="#c22f2f"/>
+        <path d="M160 18 C150 44 146 58 144 74 L176 74 C174 58 170 44 160 18Z" fill="#cf843f"/>
+        <path d="M118 40 C111 60 108 70 107 82 L133 82 C132 70 129 58 118 40Z" fill="#bd6f2f"/>
+        <path d="M202 40 C213 58 216 70 215 82 L189 82 C190 70 193 60 202 40Z" fill="#bd6f2f"/>
+        <rect x="98" y="82" width="124" height="12" rx="3" fill="#cf843f"/>
+        <rect x="88" y="94" width="144" height="10" rx="3" fill="#bd6f2f"/>
+        <path d="M96 104 h128 v58 H96 Z" fill="#cf843f"/>
+        <path d="M160 118 c-11 0 -17 9 -17 20 v24 h34 v-24 c0 -11 -6 -20 -17 -20Z" fill="#5c1212"/>
+        <circle cx="160" cy="146" r="4.5" fill="#ffd97a"/>
+        <rect x="80" y="162" width="160" height="9" rx="3" fill="#bd6f2f"/>
+        <rect x="66" y="171" width="188" height="9" rx="3" fill="#cf843f"/>
+      </svg>
+    </div>
+    <p class="shubh">Shubh Vivah</p>
+    <h1 class="couple">Rohan Desai <span class="amp">weds</span> Priya Patel</h1>
+    <div><span class="hero-date">Friday · 12 March 2027 · Muhurat 10:30 AM</span></div>
+    <p class="hero-venue">Ram Vatika Marriage Garden, Near Ram Mandir, Ayodhya</p>
+    <div class="diya-row" aria-hidden="true">
+      <div class="diya"><div class="flame"></div><div class="bowl"></div></div>
+      <div class="diya"><div class="flame"></div><div class="bowl"></div></div>
+      <div class="diya"><div class="flame"></div><div class="bowl"></div></div>
+    </div>
+  </section>
+
+  <!-- ================= 2. INVITATION ================= -->
+  <section class="reveal">
+    <p class="kicker">Nimantran</p>
+    <h2 class="sec-title">You Are Invited</h2>
+    <div class="divider" aria-hidden="true"><i></i></div>
+    <div class="card">
+      <div class="invite-text">
+        <span class="hindi">॥ शुभ विवाह ॥</span>
+        <p>With the divine blessings of <strong>Lord Shri Ram</strong> and our elders, we joyfully invite you to celebrate the wedding of</p>
+        <p class="invite-names">Rohan Desai &amp; Priya Patel</p>
+        <p>Two families, one beautiful beginning. Your presence and blessings will make this day truly special for the couple. Please join us for the ceremonies, feast and celebrations.</p>
+        <div class="families">
+          <div class="family"><small>Groom's Family</small><strong>The Desai Family</strong></div>
+          <div class="family"><small>Bride's Family</small><strong>The Patel Family</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. COUNTDOWN ================= -->
+  <section class="reveal">
+    <p class="kicker">Intezaar Khatam Hone Me</p>
+    <h2 class="sec-title">Countdown Begins</h2>
+    <div class="divider" aria-hidden="true"><i></i></div>
+    <div class="count-grid" role="timer" aria-label="Countdown to the wedding">
+      <div class="count-box"><span class="count-num" id="cd-days">–</span><span class="count-lab">Days</span></div>
+      <div class="count-box"><span class="count-num" id="cd-hours">–</span><span class="count-lab">Hours</span></div>
+      <div class="count-box"><span class="count-num" id="cd-mins">–</span><span class="count-lab">Minutes</span></div>
+      <div class="count-box"><span class="count-num" id="cd-secs">–</span><span class="count-lab">Seconds</span></div>
+    </div>
+    <p class="count-note">Shubh ghadi — Friday, 12 March 2027, subah 10:30 baje</p>
+  </section>
+
+  <!-- ================= 4. EVENTS ================= -->
+  <section class="reveal">
+    <p class="kicker">Karyakram</p>
+    <h2 class="sec-title">Wedding Events</h2>
+    <div class="divider" aria-hidden="true"><i></i></div>
+
+    <article class="event">
+      <div class="event-icon" aria-hidden="true">🌼</div>
+      <div>
+        <h3>Haldi Ceremony</h3>
+        <div class="when">Thursday, 11 March 2027 · 9:00 AM onwards</div>
+        <p class="what">Haldi, mehfil aur khub saari masti. Dress code: peela (yellow) pehen kar aayein.</p>
+        <span class="tag">Ram Vatika, Ayodhya</span>
+      </div>
+    </article>
+
+    <article class="event">
+      <div class="event-icon" aria-hidden="true">💍</div>
+      <div>
+        <h3>The Wedding</h3>
+        <div class="when">Friday, 12 March 2027 · Baraat 8:30 AM · Muhurat 10:30 AM</div>
+        <p class="what">Varmala, phere aur aashirvad — Rohan aur Priya ke saath is pavitra bandhan ke sakshi banein.</p>
+        <span class="tag">Main Mandap · Ram Vatika</span>
+      </div>
+    </article>
+
+    <article class="event">
+      <div class="event-icon" aria-hidden="true">🎉</div>
+      <div>
+        <h3>Reception</h3>
+        <div class="when">Saturday, 13 March 2027 · 7:00 PM onwards</div>
+        <p class="what">Nav-vivahit jode ko aashirvad dein, swadisht bhoj ka anand lein aur jashn me shamil hon.</p>
+        <span class="tag">Ram Vatika Lawn, Ayodhya</span>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================= 5. MUSIC ================= -->
+  <section class="reveal" id="musicSection">
+    <p class="kicker">Shubh Geet</p>
+    <h2 class="sec-title">Wedding Song</h2>
+    <div class="divider" aria-hidden="true"><i></i></div>
+    <div class="card music-card">
+      <div style="position:relative">
+        <h3>Mangal Rang</h3>
+        <p class="music-meta">From the film <strong>Ramayana</strong><br/>
+        Music: <strong>A. R. Rahman</strong> · Singers: <strong>Arijit Singh &amp; Shreya Ghoshal</strong></p>
+        <button id="playBtn" type="button"><span class="tri" aria-hidden="true"></span> Play Song</button>
+        <div class="video-frame" id="videoFrame"></div>
+        <p class="music-note">Official song YouTube se bajta hai — invitation khulte hi khud shuru ho jata hai.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 6. VENUE ================= -->
+  <section class="reveal">
+    <p class="kicker">Sthan</p>
+    <h2 class="sec-title">Venue</h2>
+    <div class="divider" aria-hidden="true"><i></i></div>
+    <div class="card venue-card">
+      <div class="venue-name">Ram Vatika Marriage Garden</div>
+      <p class="venue-addr">Near Shri Ram Janmabhoomi Mandir,<br/>Ayodhya, Uttar Pradesh 224123</p>
+      <div class="btn-row">
+        <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=Shri+Ram+Janmabhoomi+Mandir+Ayodhya" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11Z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></svg>
+          Open in Google Maps
+        </a>
+        <a class="btn btn-cal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Rohan+weds+Priya+%E2%80%94+Wedding&dates=20270312T050000Z/20270312T083000Z&details=Shubh+Vivah+%E2%80%94+Rohan+Desai+weds+Priya+Patel.+Muhurat+10%3A30+AM.&location=Ram+Vatika+Marriage+Garden%2C+Near+Ram+Mandir%2C+Ayodhya" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Add to Calendar
+        </a>
+        <a class="btn btn-wa" href="https://wa.me/?text=%F0%9F%99%8F%20Shubh%20Vivah%20Nimantran%20%F0%9F%92%8D%0A%0ARohan%20Desai%20weds%20Priya%20Patel%0A%F0%9F%93%85%20Friday%2C%2012%20March%202027%20%C2%B7%20Muhurat%2010%3A30%20AM%0A%F0%9F%93%8D%20Ram%20Vatika%20Marriage%20Garden%2C%20Ayodhya%0A%0AHaldi%3A%2011%20March%20%C2%B7%20Reception%3A%2013%20March%0A%0AAapka%20aashirvad%20hi%20sabse%20bada%20uphaar%20hai.%20Zaroor%20aayein!%20%F0%9F%8C%BC" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5-.3.6-.6.8-.4 1.1.7 1.2 1.6 2 2.8 2.6.3.2.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+          Share on WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="hash">#RohanWedsPriya</div>
+  <div class="blessing hindi">॥ जय श्री राम ॥ — Aapke aashirvad ki pratiksha rahegi</div>
+  <div><span class="pkg-tag">Basic Package Sample · ₹400</span></div>
+</footer>
+
+<button id="musicFab" type="button" aria-label="Play wedding song">♪</button>
+
+<div class="pattern-strip" aria-hidden="true"></div>
+
+<script>
+(function(){
+  "use strict";
+  var gate = document.getElementById('gate');
+  var main = document.getElementById('invitation');
+  var enterBtn = document.getElementById('enterBtn');
+  var fab = document.getElementById('musicFab');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* falling petals on the gate */
+  if(!reduced){
+    var colors = ['#f6b352','#e88ca0','#e07b24','#f2cf6b'];
+    for(var i=0;i<14;i++){
+      var p = document.createElement('span');
+      p.className = 'petal';
+      var s = 8 + Math.random()*9;
+      p.style.width = s+'px'; p.style.height = s+'px';
+      p.style.left = (Math.random()*100)+'vw';
+      p.style.background = 'linear-gradient(135deg,'+colors[i%4]+',#e07b24)';
+      p.style.animationDuration = (6+Math.random()*7)+'s';
+      p.style.animationDelay = (-Math.random()*8)+'s';
+      gate.appendChild(p);
+    }
+  }
+
+  /* reveal on scroll */
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.12}) : null;
+  document.querySelectorAll('.reveal').forEach(function(el){ if(io){ io.observe(el); } else { el.classList.add('in'); } });
+
+  /* countdown */
+  var target = new Date('2027-03-12T10:30:00+05:30').getTime();
+  var els = {
+    d: document.getElementById('cd-days'), h: document.getElementById('cd-hours'),
+    m: document.getElementById('cd-mins'), s: document.getElementById('cd-secs')
+  };
+  function setNum(el,val){
+    var t = String(val).padStart(2,'0');
+    if(el.textContent !== t){
+      el.textContent = t;
+      el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick');
+    }
+  }
+  function tick(){
+    var diff = target - Date.now();
+    if(diff <= 0){
+      setNum(els.d,0); setNum(els.h,0); setNum(els.m,0); setNum(els.s,0);
+      return;
+    }
+    setNum(els.d, Math.floor(diff/86400000));
+    setNum(els.h, Math.floor(diff/3600000)%24);
+    setNum(els.m, Math.floor(diff/60000)%60);
+    setNum(els.s, Math.floor(diff/1000)%60);
+  }
+  tick(); setInterval(tick,1000);
+
+  /* music — official YouTube embed, loaded only on play */
+  var frame = document.getElementById('videoFrame');
+  var playBtn = document.getElementById('playBtn');
+  var playing = false;
+  function startSong(){
+    if(playing) return;
+    playing = true;
+    var ifr = document.createElement('iframe');
+    ifr.src = 'https://www.youtube.com/embed/z_e1d5_VVfw?autoplay=1&rel=0&playsinline=1';
+    ifr.title = 'Mangal Rang — Ramayana | A. R. Rahman, Arijit Singh & Shreya Ghoshal (Official)';
+    ifr.setAttribute('allow','accelerometer; autoplay; encrypted-media; picture-in-picture');
+    ifr.setAttribute('allowfullscreen','');
+    frame.appendChild(ifr);
+    frame.classList.add('show');
+    playBtn.style.display = 'none';
+    fab.classList.add('playing');
+    fab.textContent = '♫';
+  }
+  playBtn.addEventListener('click', startSong);
+  fab.addEventListener('click', function(){
+    document.getElementById('musicSection').scrollIntoView({behavior: reduced ? 'auto' : 'smooth'});
+    startSong();
+  });
+
+  /* tap to enter — song starts automatically on entry, like the reference site */
+  enterBtn.addEventListener('click', function(){
+    gate.classList.add('open');
+    document.body.classList.remove('locked');
+    main.setAttribute('aria-hidden','false');
+    fab.classList.add('show');
+    startSong();
+    setTimeout(function(){ gate.style.display='none'; window.scrollTo(0,0); }, 1050);
+  });
+})();
+</script>
+
+<script id="dm-protect-js">(function(){'use strict';
+var w=document.createElement('div');w.className='dm-watermark';w.setAttribute('aria-hidden','true');
+for(var i=0;i<24;i++){var s=document.createElement('span');s.textContent='SAMPLE';w.appendChild(s);}
+document.body.appendChild(w);
+var b=document.createElement('div');b.className='dm-sample-badge';b.textContent='SAMPLE PREVIEW';document.body.appendChild(b);
+['contextmenu','selectstart','dragstart','copy','cut'].forEach(function(ev){
+document.addEventListener(ev,function(e){e.preventDefault();return false;},{capture:true});});
+document.addEventListener('keydown',function(e){
+var k=(e.key||'').toLowerCase();
+if(e.key==='F12'||((e.ctrlKey||e.metaKey)&&['s','u','p','c','x'].indexOf(k)>-1)||
+((e.ctrlKey||e.metaKey)&&e.shiftKey&&['i','j','c'].indexOf(k)>-1)){e.preventDefault();e.stopPropagation();return false;}
+},{capture:true});
+document.querySelectorAll('img').forEach(function(im){im.draggable=false;});
+})();</script>
+</body>
+</html>
