@@ -53,7 +53,7 @@
     const { data: isOwner, error } = await sb.rpc("verify_is_owner");
     if (error || !isOwner) {
       await sb.auth.signOut();
-      showAuthError("Access Denied: Ye account registered owner nahi hai.");
+      showAuthError("Access Denied: This account is not the registered owner.");
       return false;
     }
 
@@ -82,7 +82,7 @@
     clearAuthError();
 
     if (!sb) {
-      showAuthError("Pehle js/config.js me apna Supabase URL aur Anon Key set karein.");
+      showAuthError("First set your Supabase URL and Anon Key in js/config.js.");
       return;
     }
 
@@ -98,9 +98,9 @@
       const { data: lockInfo } = await sb.rpc("check_login_lockout", { p_email: email });
       if (lockInfo && lockInfo.locked) {
         const mins = Math.ceil((lockInfo.remaining_seconds || 60) / 60);
-        showAuthError(`Bahut baar galat password dala gaya. Login ${mins} minute ke liye band hai.`);
+        showAuthError(`Too many wrong password attempts. Login is locked for ${mins} minutes.`);
         btn.disabled = false;
-        btn.textContent = "Login Karein";
+        btn.textContent = "Log In";
         return;
       }
 
@@ -109,13 +109,13 @@
       if (error) {
         const { data: failInfo } = await sb.rpc("record_login_failure", { p_email: email });
         if (failInfo && failInfo.locked) {
-          showAuthError("5 baar galat password dalne par login 15 minute ke liye band ho gaya hai.");
+          showAuthError("Login is locked for 15 minutes after 5 wrong password attempts.");
         } else {
           const left = Math.max(0, 5 - (failInfo ? failInfo.failed_count : 1));
-          showAuthError(`Email ya password galat hai. (${left} attempts bache hain)`);
+          showAuthError(`Email or password is incorrect. (${left} attempts left)`);
         }
         btn.disabled = false;
-        btn.textContent = "Login Karein";
+        btn.textContent = "Log In";
         return;
       }
 
@@ -129,7 +129,7 @@
     }
 
     btn.disabled = false;
-    btn.textContent = "Login Karein";
+    btn.textContent = "Log In";
   });
 
   document.getElementById("mfaForm").addEventListener("submit", async (e) => {
@@ -154,7 +154,7 @@
 
       await verifyOwnerAndEnter();
     } catch (err) {
-      showAuthError("Galat 6-digit code. Dobara check karke daalein.");
+      showAuthError("Wrong 6-digit code. Check and enter again.");
     }
     btn.disabled = false;
   });
@@ -270,10 +270,10 @@
   // ==================== SECURE IMAGE UPLOAD (ADMIN ONLY, <= 2MB) ====================
   async function uploadImageFile(file, folder) {
     if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
-      throw new Error("Sirf JPG, PNG ya WEBP photo hi upload kar sakte hain.");
+      throw new Error("Only JPG, PNG or WEBP photos can be uploaded.");
     }
     if (file.size > MAX_IMAGE_BYTES) {
-      throw new Error("Photo 2 MB se chhoti honi chahiye.");
+      throw new Error("Photo must be smaller than 2 MB.");
     }
 
     const ext = file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
@@ -294,11 +294,11 @@
     const file = e.target.files[0];
     if (!file) return;
     try {
-      showToast("Logo upload ho raha hai...");
+      showToast("Uploading logo...");
       const url = await uploadImageFile(file, "logos");
       document.getElementById("setLogoUrl").value = url;
       updateImgPreview("logoPreview", url);
-      showToast("Logo upload ho gaya! Ab Save & Publish dabayein.");
+      showToast("Logo uploaded! Now click Save & Publish.");
     } catch (err) {
       showToast("Upload failed: " + err.message);
     }
@@ -313,11 +313,11 @@
     const file = e.target.files[0];
     if (!file) return;
     try {
-      showToast("Hero photo upload ho raha hai...");
+      showToast("Uploading hero photo...");
       const url = await uploadImageFile(file, "hero");
       document.getElementById("setHeroImageUrl").value = url;
       updateImgPreview("heroImgPreview", url);
-      showToast("Hero photo upload ho gaya! Ab Save & Publish dabayein.");
+      showToast("Hero photo uploaded! Now click Save & Publish.");
     } catch (err) {
       showToast("Upload failed: " + err.message);
     }
@@ -387,7 +387,7 @@
     draft.services.push({
       slug: "service-" + (draft.services.length + 1),
       title: "New Service",
-      short_desc: "Service ki short detail yahan likhein.",
+      short_desc: "Write a short service description here.",
       icon: "sparkles",
       starting_price: "Starts at ₹499",
       is_visible: true,
@@ -502,7 +502,7 @@
           <div class="field">
             <label>Demo Photo Upload (JPG/PNG/WEBP, max 2MB)</label>
             <input type="file" class="demo-file" accept="image/jpeg,image/png,image/webp" />
-            <input type="url" class="demo-img" value="${escapeHtml(d.image_url || "")}" placeholder="Ya photo URL paste karein" style="margin-top:6px;" />
+            <input type="url" class="demo-img" value="${escapeHtml(d.image_url || "")}" placeholder="Or paste a photo URL" style="margin-top:6px;" />
             ${d.image_url ? `<img src="${escapeHtml(d.image_url)}" class="img-preview" alt="Demo" />` : ""}
           </div>
         </div>
@@ -519,11 +519,11 @@
         const file = e.target.files[0];
         if (!file) return;
         try {
-          showToast("Demo photo upload ho raha hai...");
+          showToast("Uploading demo photo...");
           const url = await uploadImageFile(file, "demos");
           draft.demos[idx].image_url = url;
           renderDemosEditor();
-          showToast("Demo photo upload ho gaya!");
+          showToast("Demo photo uploaded!");
         } catch (err) {
           showToast("Upload error: " + err.message);
         }
@@ -559,11 +559,11 @@
             <button type="button" class="btn btn-danger btn-sm del-faq-btn">Delete</button>
           </div>
           <div class="field">
-            <label>Sawal (Question)</label>
+            <label>Question</label>
             <input type="text" class="faq-q" value="${escapeHtml(f.question)}" />
           </div>
           <div class="field">
-            <label>Jawab (Answer)</label>
+            <label>Answer</label>
             <textarea class="faq-a" rows="2">${escapeHtml(f.answer)}</textarea>
           </div>
         </div>
@@ -583,8 +583,8 @@
 
   document.getElementById("addFaqBtn").addEventListener("click", () => {
     draft.faqs.push({
-      question: "Naya sawal yahan likhein?",
-      answer: "Iska jawab yahan likhein.",
+      question: "Write the new question here?",
+      answer: "Write the answer here.",
       is_visible: true,
       sort_order: draft.faqs.length + 1
     });
@@ -734,7 +734,7 @@
     const container = document.getElementById("ordersList");
 
     if (!list.length) {
-      container.innerHTML = `<p class="hint">Abhi koi order nahi hai.</p>`;
+      container.innerHTML = `<p class="hint">No orders yet.</p>`;
       return;
     }
 
@@ -760,11 +760,11 @@
             ${o.message ? `<p style="font-size:14px; margin-bottom:12px;"><strong>Message:</strong> ${escapeHtml(o.message)}</p>` : ""}
             <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
               <select class="order-status-select" data-id="${escapeHtml(o.id)}" style="padding:7px 10px; border-radius:8px; border:1.5px solid var(--border); font-weight:600;">
-                <option value="Naya" ${o.status === "Naya" ? "selected" : ""}>Naya</option>
-                <option value="Baat ho gayi" ${o.status === "Baat ho gayi" ? "selected" : ""}>Baat ho gayi</option>
-                <option value="Kaam ho gaya" ${o.status === "Kaam ho gaya" ? "selected" : ""}>Kaam ho gaya</option>
+                <option value="Naya" ${o.status === "Naya" ? "selected" : ""}>New</option>
+                <option value="Baat ho gayi" ${o.status === "Baat ho gayi" ? "selected" : ""}>Contacted</option>
+                <option value="Kaam ho gaya" ${o.status === "Kaam ho gaya" ? "selected" : ""}>Completed</option>
               </select>
-              ${o.customer_email ? `<a href="mailto:${escapeHtml(o.customer_email)}?subject=${encodeURIComponent("Aapke " + o.service_name + " order ke baare me — Digital Marketing")}" class="btn btn-gold btn-sm" style="text-decoration:none;">Email Reply</a>` : ""}
+              ${o.customer_email ? `<a href="mailto:${escapeHtml(o.customer_email)}?subject=${encodeURIComponent("About your " + o.service_name + " order — Digital Marketing")}" class="btn btn-gold btn-sm" style="text-decoration:none;">Email Reply</a>` : ""}
               <button type="button" class="btn btn-danger btn-sm del-order-btn" data-id="${escapeHtml(o.id)}">Delete</button>
             </div>
           </div>
@@ -779,7 +779,7 @@
         const { error } = await sb.from("orders").update({ status }).eq("id", id);
         if (error) showToast("Status update error: " + error.message);
         else {
-          showToast(`Order status "${status}" set ho gaya!`);
+          showToast(`Order status "${status}" set!`);
           await loadOrders();
         }
       });
@@ -787,12 +787,12 @@
 
     container.querySelectorAll(".del-order-btn").forEach((btn) => {
       btn.addEventListener("click", async () => {
-        if (!confirm("Kya aap ye order delete karna chahte hain?")) return;
+        if (!confirm("Do you want to delete this order?")) return;
         const id = btn.getAttribute("data-id");
         const { error } = await sb.from("orders").delete().eq("id", id);
         if (error) showToast("Delete error: " + error.message);
         else {
-          showToast("Order delete ho gaya.");
+          showToast("Order deleted.");
           await loadOrders();
         }
       });
@@ -817,7 +817,7 @@
     }
 
     if (!data || !data.length) {
-      container.innerHTML = `<p class="hint">Abhi koi saved backup nahi hai. Upar "Database Backup Save Karein" dabayein.</p>`;
+      container.innerHTML = `<p class="hint">No saved backups yet. Click "Save Database Backup" above.</p>`;
       return;
     }
 
@@ -842,7 +842,7 @@
     container.querySelectorAll(".restore-db-btn").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const b = data.find((x) => x.id === btn.getAttribute("data-id"));
-        if (!b || !confirm(`"${b.label}" backup se purana data restore karein aur live publish karein?`)) return;
+        if (!b || !confirm(`"${b.label}" backup — restore old data and publish live?`)) return;
         draft = JSON.parse(JSON.stringify(b.snapshot));
         fillFormFields();
         renderServicesEditor();
@@ -857,7 +857,7 @@
       btn.addEventListener("click", async () => {
         const { error: delErr } = await sb.from("site_backups").delete().eq("id", btn.getAttribute("data-id"));
         if (!delErr) {
-          showToast("Backup delete ho gaya.");
+          showToast("Backup deleted.");
           await loadBackups();
         }
       });
@@ -870,7 +870,7 @@
     const { error } = await sb.from("site_backups").insert({ label, snapshot: draft });
     if (error) showToast("Backup save error: " + error.message);
     else {
-      showToast("Database me backup save ho gaya!");
+      showToast("Backup saved in database!");
       await loadBackups();
     }
   });
@@ -882,7 +882,7 @@
     a.href = URL.createObjectURL(blob);
     a.download = `digital-marketing-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
-    showToast("Backup JSON file download ho gayi!");
+    showToast("Backup JSON file downloaded!");
   });
 
   document.getElementById("uploadRestoreInput").addEventListener("change", async (e) => {
@@ -892,9 +892,9 @@
       const text = await file.text();
       const parsed = JSON.parse(text);
       if (!parsed.settings || !Array.isArray(parsed.services)) {
-        throw new Error("Ye valid Digital Marketing backup file nahi hai.");
+        throw new Error("This is not a valid Digital Marketing backup file.");
       }
-      if (!confirm("Is JSON file se pura website data restore aur live publish karein?")) return;
+      if (!confirm("Restore the full website data from this JSON file and publish it live?")) return;
       draft = parsed;
       fillFormFields();
       renderServicesEditor();
@@ -916,20 +916,20 @@
     const verified = factors && factors.totp && factors.totp.find((f) => f.status === "verified");
 
     if (verified) {
-      statusBox.innerHTML = `<span style="color:var(--success);">&#10003; 2-Step Verification (2FA) CHALU hai.</span>`;
-      setupArea.innerHTML = `<button type="button" id="disableMfaBtn" class="btn btn-danger btn-sm">2FA Band Karein</button>`;
+      statusBox.innerHTML = `<span style="color:var(--success);">&#10003; 2-Step Verification (2FA) is ON.</span>`;
+      setupArea.innerHTML = `<button type="button" id="disableMfaBtn" class="btn btn-danger btn-sm">2FA Close</button>`;
       document.getElementById("disableMfaBtn").addEventListener("click", async () => {
-        if (!confirm("Kya aap sach me 2-Step Verification band karna chahte hain?")) return;
+        if (!confirm("Do you really want to turn off 2-Step Verification?")) return;
         const { error } = await sb.auth.mfa.unenroll({ factorId: verified.id });
         if (error) showToast("Error: " + error.message);
         else {
-          showToast("2FA band ho gaya.");
+          showToast("2FA turned off.");
           await loadMfaStatus();
         }
       });
     } else {
-      statusBox.innerHTML = `<span style="color:var(--warning);">2-Step Verification abhi BAND hai. Security badhane ke liye niche click karein.</span>`;
-      setupArea.innerHTML = `<button type="button" id="enableMfaBtn" class="btn btn-navy">2-Step Verification Chalu Karein</button>`;
+      statusBox.innerHTML = `<span style="color:var(--warning);">2-Step Verification is currently OFF. Click below to improve security.</span>`;
+      setupArea.innerHTML = `<button type="button" id="enableMfaBtn" class="btn btn-navy">Turn On 2-Step Verification</button>`;
       document.getElementById("enableMfaBtn").addEventListener("click", startMfaEnroll);
     }
   }
@@ -953,10 +953,10 @@
       const { error: vErr } = await sb.auth.mfa.verify({ factorId: enrollFactorId, challengeId: ch.id, code });
       if (vErr) throw vErr;
       document.getElementById("mfaEnrollBox").style.display = "none";
-      showToast("2-Step Verification chalu ho gaya!");
+      showToast("2-Step Verification is now on!");
       await loadMfaStatus();
     } catch (err) {
-      showToast("Galat code. Dobara try karein.");
+      showToast("Wrong code. Please try again.");
     }
   });
 

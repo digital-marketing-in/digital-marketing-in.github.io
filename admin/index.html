@@ -16,12 +16,12 @@
   <!-- ================= LOGIN SCREEN ================= -->
   <div id="authScreen" class="auth-screen">
     <div class="auth-card">
-      <span class="auth-badge">SIRF OWNER KE LIYE</span>
+      <span class="auth-badge">OWNER ONLY</span>
       <h1>Owner Admin Login</h1>
-      <p>Digital Marketing — Apna email aur strong password daal kar login karein.</p>
+      <p>Digital Marketing — Log in with your email and strong password.</p>
 
       <div id="configWarn" class="alert alert-warn">
-        Supabase abhi connect nahi hua hai. Pehle <code>js/config.js</code> me apna Supabase URL aur Anon Key daalein (SETUP_GUIDE_HINGLISH.md dekhein).
+        Supabase is not connected yet. First add your Supabase URL and Anon Key in <code>js/config.js</code> (see SETUP_GUIDE_HINGLISH.md).
       </div>
 
       <div id="authAlert" class="alert alert-error"></div>
@@ -34,10 +34,10 @@
         </div>
         <div class="field">
           <label for="loginPassword">Password</label>
-          <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Strong password daalein" />
+          <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Enter strong password" />
         </div>
         <button type="submit" id="loginBtn" class="btn btn-navy" style="width:100%; padding:12px;">
-          Login Karein
+          Log In
         </button>
       </form>
 
@@ -46,10 +46,10 @@
         <div class="field">
           <label for="mfaCode">2-Step Verification Code (6-digit OTP)</label>
           <input type="text" id="mfaCode" inputmode="numeric" maxlength="6" required placeholder="123456" />
-          <div class="hint">Apne Authenticator app (Google Authenticator / Authy) se 6-digit code daalein.</div>
+          <div class="hint">Enter the 6-digit code from your Authenticator app (Google Authenticator / Authy).</div>
         </div>
         <button type="submit" id="mfaVerifyBtn" class="btn btn-gold" style="width:100%; padding:12px;">
-          Code Verify Karein
+          Verify Code
         </button>
       </form>
     </div>
@@ -82,7 +82,7 @@
         <button class="tab-btn" data-tab="tab-plans">Price Plans</button>
         <button class="tab-btn" data-tab="tab-excel">Excel Service</button>
         <button class="tab-btn" data-tab="tab-demos">Demos &amp; Photos</button>
-        <button class="tab-btn" data-tab="tab-faq">FAQ Sawal-Jawab</button>
+        <button class="tab-btn" data-tab="tab-faq">FAQ</button>
         <button class="tab-btn" data-tab="tab-backup">Backup &amp; Restore</button>
         <button class="tab-btn" data-tab="tab-security">2-Step Security (2FA)</button>
       </nav>
@@ -97,9 +97,9 @@
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <select id="orderFilter" style="padding:7px 10px; border-radius:8px; border:1.5px solid var(--border); font-weight:600;">
                   <option value="ALL">Saare Orders</option>
-                  <option value="Naya">Naya</option>
-                  <option value="Baat ho gayi">Baat ho gayi</option>
-                  <option value="Kaam ho gaya">Kaam ho gaya</option>
+                  <option value="Naya">New</option>
+                  <option value="Baat ho gayi">Contacted</option>
+                  <option value="Kaam ho gaya">Completed</option>
                 </select>
                 <button type="button" id="refreshOrdersBtn" class="btn btn-outline btn-sm">Refresh</button>
               </div>
@@ -132,7 +132,7 @@
                 <input type="file" id="logoFileInput" accept="image/jpeg,image/png,image/webp" />
                 <button type="button" id="clearLogoBtn" class="btn btn-danger btn-sm">Logo Hatao</button>
               </div>
-              <input type="url" id="setLogoUrl" placeholder="Ya direct image URL paste karein" style="margin-top:8px;" />
+              <input type="url" id="setLogoUrl" placeholder="Or paste a direct image URL" style="margin-top:8px;" />
               <img id="logoPreview" class="img-preview" style="display:none;" alt="Logo preview" />
             </div>
           </div>
@@ -142,7 +142,7 @@
             <div class="field">
               <label class="checkbox-row">
                 <input type="checkbox" id="setOfferEnabled" />
-                <span>Website ke upar Offer Banner chalu rakhein</span>
+                <span>Keep the Offer Banner on at the top of the website</span>
               </label>
             </div>
             <div class="field">
@@ -205,7 +205,7 @@
                 <input type="file" id="heroFileInput" accept="image/jpeg,image/png,image/webp" />
                 <button type="button" id="clearHeroImgBtn" class="btn btn-danger btn-sm">Photo Hatao</button>
               </div>
-              <input type="url" id="setHeroImageUrl" placeholder="Ya image URL paste karein" style="margin-top:8px;" />
+              <input type="url" id="setHeroImageUrl" placeholder="Or paste an image URL" style="margin-top:8px;" />
               <img id="heroImgPreview" class="img-preview" style="display:none;" alt="Hero preview" />
             </div>
           </div>
@@ -215,10 +215,10 @@
         <section id="tab-services" class="panel-section">
           <div class="card">
             <div class="card-header">
-              <h2>Services Manage Karein</h2>
-              <button type="button" id="addServiceBtn" class="btn btn-navy btn-sm">+ Nayi Service Jodein</button>
+              <h2>Manage Services</h2>
+              <button type="button" id="addServiceBtn" class="btn btn-navy btn-sm">+ Add New Service</button>
             </div>
-            <p class="hint" style="margin-bottom:14px;">Kisi bhi service ko edit, delete ya hide kar sakte hain. Publish dabane par live hoga.</p>
+            <p class="hint" style="margin-bottom:14px;">You can edit, delete or hide any service. Changes go live when you publish.</p>
             <div id="servicesEditorList"></div>
           </div>
         </section>
@@ -228,9 +228,9 @@
           <div class="card">
             <div class="card-header">
               <h2>Wedding &amp; Shop Price Plans</h2>
-              <button type="button" id="addPlanBtn" class="btn btn-navy btn-sm">+ Naya Plan Jodein</button>
+              <button type="button" id="addPlanBtn" class="btn btn-navy btn-sm">+ Add New Plan</button>
             </div>
-            <p class="hint" style="margin-bottom:14px;">Features ko alag-alag line me likhein (ek line = ek feature point).</p>
+            <p class="hint" style="margin-bottom:14px;">Write features on separate lines (one line = one feature point).</p>
             <div id="plansEditorList"></div>
           </div>
         </section>
@@ -252,7 +252,7 @@
               <input type="text" id="setExcelPriceText" />
             </div>
             <div class="field">
-              <label>Important Note (e.g. VBA Macros nahi hota)</label>
+              <label>Important Note (e.g. VBA Macros not included)</label>
               <input type="text" id="setExcelNote" />
             </div>
             <div class="field">
@@ -266,8 +266,8 @@
         <section id="tab-demos" class="panel-section">
           <div class="card">
             <div class="card-header">
-              <h2>Demos (Photo aur Link Badlein)</h2>
-              <button type="button" id="addDemoBtn" class="btn btn-navy btn-sm">+ Naya Demo Jodein</button>
+              <h2>Demos (Change Photo and Link)</h2>
+              <button type="button" id="addDemoBtn" class="btn btn-navy btn-sm">+ Add New Demo</button>
             </div>
             <div id="demosEditorList"></div>
           </div>
@@ -277,8 +277,8 @@
         <section id="tab-faq" class="panel-section">
           <div class="card">
             <div class="card-header">
-              <h2>FAQ (Sawal - Jawab)</h2>
-              <button type="button" id="addFaqBtn" class="btn btn-navy btn-sm">+ Naya Sawal Jodein</button>
+              <h2>FAQ (Questions & Answers)</h2>
+              <button type="button" id="addFaqBtn" class="btn btn-navy btn-sm">+ Add New Question</button>
             </div>
             <div id="faqEditorList"></div>
           </div>
@@ -287,19 +287,19 @@
         <!-- TAB 9: BACKUP & RESTORE -->
         <section id="tab-backup" class="panel-section">
           <div class="card">
-            <div class="card-header"><h2>Backup &amp; Purana Data Wapas Laayein</h2></div>
-            <p class="hint" style="margin-bottom:16px;">Bada change karne se pehle backup zaroor save karein, taaki zaroorat padne par 1 click me purana data wapas aa sake.</p>
+            <div class="card-header"><h2>Backup &amp; Restore Old Data</h2></div>
+            <p class="hint" style="margin-bottom:16px;">Always save a backup before a big change, so old data can be restored in 1 click if needed.</p>
 
             <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:20px;">
-              <button type="button" id="saveDbBackupBtn" class="btn btn-navy">Database Backup Save Karein</button>
-              <button type="button" id="downloadBackupBtn" class="btn btn-gold">Backup File Download Karein (.json)</button>
+              <button type="button" id="saveDbBackupBtn" class="btn btn-navy">Save Database Backup</button>
+              <button type="button" id="downloadBackupBtn" class="btn btn-gold">Download Backup File (.json)</button>
               <label class="btn btn-outline" style="cursor:pointer;">
-                JSON File se Restore Karein
+                Restore from JSON File
                 <input type="file" id="uploadRestoreInput" accept="application/json" style="display:none;" />
               </label>
             </div>
 
-            <h3>Purane Saved Backups (Database)</h3>
+            <h3>Saved Backups (Database)</h3>
             <div id="backupsList">Loading backups...</div>
           </div>
         </section>
@@ -309,17 +309,17 @@
           <div class="card">
             <div class="card-header"><h2>2-Step Verification (Authenticator OTP)</h2></div>
             <p class="hint" style="margin-bottom:16px;">
-              Google Authenticator ya Microsoft Authenticator app connect karein taaki password ke saath 6-digit OTP bhi lage.
+              Connect the Google Authenticator or Microsoft Authenticator app so a 6-digit OTP is required with your password.
             </p>
             <div id="mfaStatusBox" style="margin-bottom:16px; font-weight:600;">Checking 2FA status...</div>
             <div id="mfaSetupArea">
-              <button type="button" id="enableMfaBtn" class="btn btn-navy">2-Step Verification Chalu Karein</button>
+              <button type="button" id="enableMfaBtn" class="btn btn-navy">Turn On 2-Step Verification</button>
             </div>
             <div id="mfaEnrollBox" style="display:none; margin-top:16px; padding:16px; border:1.5px solid var(--border); border-radius:12px;">
-              <p style="font-weight:600; margin-bottom:10px;">1. Apne phone me Google Authenticator app khol kar ye QR code scan karein:</p>
+              <p style="font-weight:600; margin-bottom:10px;">1. Open the Google Authenticator app on your phone and scan this QR code:</p>
               <img id="mfaQrImg" alt="2FA QR Code" style="max-width:210px; margin-bottom:12px; border:1px solid var(--border); border-radius:8px;" />
               <div class="field">
-                <label>2. App me dikhne wala 6-digit code daalein:</label>
+                <label>2. Enter the 6-digit code shown in the app:</label>
                 <input type="text" id="mfaEnrollCode" inputmode="numeric" maxlength="6" placeholder="123456" />
               </div>
               <button type="button" id="confirmMfaEnrollBtn" class="btn btn-green">Confirm &amp; Enable 2FA</button>
@@ -338,8 +338,8 @@
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button type="button" id="previewMobileBtn" class="btn btn-outline btn-sm">Mobile View</button>
         <button type="button" id="previewDesktopBtn" class="btn btn-outline btn-sm">Desktop View</button>
-        <button type="button" id="previewPublishBtn" class="btn btn-gold btn-sm">Sab Sahi Hai — Publish Live</button>
-        <button type="button" id="closePreviewBtn" class="btn btn-danger btn-sm">Band Karein</button>
+        <button type="button" id="previewPublishBtn" class="btn btn-gold btn-sm">All Looks Good — Publish Live</button>
+        <button type="button" id="closePreviewBtn" class="btn btn-danger btn-sm">Close</button>
       </div>
     </div>
     <div class="preview-body">

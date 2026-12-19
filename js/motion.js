@@ -171,7 +171,7 @@
   function openPreview(file, title) {
     if (!modal || !frame) return;
     previewTitle.textContent = title || "Sample Preview";
-    frame.src = file; /* lazy: sirf click par load hota hai */
+    frame.src = file; /* lazy: loads only on click */
     modal.classList.add("open");
     document.body.classList.add("modal-open");
   }
@@ -201,7 +201,7 @@
     });
   }
 
-  /* Fail-safe: IntersectionObserver na chale to bhi content dikhe */
+  /* Fail-safe: content shows even if IntersectionObserver fails */
   function checkReveal() {
     document.querySelectorAll(".reveal:not(.in-view)").forEach(function (el) {
       var r = el.getBoundingClientRect();

@@ -52,9 +52,19 @@
     return (0.299 * r + 0.587 * g + 0.114 * b) < 60;
   }
 
+  /* English-only guard: old Hinglish DB settings fall back to English defaults */
+  function englishSettings(s) {
+    const d = window.GDS_DEFAULTS.settings;
+    const hinglish = /\b(aur|hai|hain|karo|bharo|aap|ke liye|ek hi jagah|nahi|bhejo)\b/i;
+    ["tagline", "hero_subtitle", "excel_price_text", "excel_note"].forEach((k) => {
+      if (s[k] && hinglish.test(s[k])) s[k] = d[k];
+    });
+    return s;
+  }
+
   function applyThemeColors(s) {
     const root = document.documentElement;
-    /* White professional theme: purane black DB colors ignore karo */
+    /* White professional theme: ignore old dark DB colors */
     root.style.setProperty("--bg", s.color_bg && !isDarkColor(s.color_bg) ? s.color_bg : "#FFFFFF");
     root.style.setProperty("--navy", s.color_navy && !isDarkColor(s.color_navy) ? s.color_navy : "#0F2143");
     if (s.color_gold) root.style.setProperty("--gold", s.color_gold);
@@ -76,6 +86,7 @@
 
   function renderAll() {
     const s = state.settings || window.GDS_DEFAULTS.settings;
+    englishSettings(s);
     applyThemeColors(s);
 
     document.title = `${s.brand_name} — ${s.tagline}`;
@@ -135,8 +146,8 @@
     // Excel Section
     document.getElementById("excelTitle").textContent = s.excel_title || "Excel Service";
     document.getElementById("excelSubtitle").textContent = s.excel_subtitle || "";
-    document.getElementById("excelPriceText").textContent = s.excel_price_text || "Price ke liye Email par detail bhejo";
-    document.getElementById("excelNote").textContent = s.excel_note || "VBA Macros ka kaam nahi hota.";
+    document.getElementById("excelPriceText").textContent = s.excel_price_text || "Email your details for a price quote";
+    document.getElementById("excelNote").textContent = s.excel_note || "Note: VBA Macros work is not included.";
     document.getElementById("excelEmailBtn").href = mailLink(
       `Excel Service Enquiry — ${s.brand_name}`,
       `Hello ${s.brand_name},\nI need Excel Service. Here are my details:`
@@ -207,7 +218,7 @@
               data-sample-title="${escapeHtml(s.title)}">
               &#9654; Live Preview — ${escapeHtml(s.label)}
             </button>`).join("") + `
-            <div class="sample-note">Sample sirf dekhne ke liye hai</div>` : ""}
+            <div class="sample-note">Sample preview only</div>` : ""}
           </div>
         `;
       })
@@ -289,7 +300,7 @@
                 data-sample="${s.file}" data-sample-title="${escapeHtml(s.title)}">
                 &#9654; Live Preview Dekho
               </button>
-              <div class="sample-note">Sample sirf dekhne ke liye hai</div>
+              <div class="sample-note">Sample preview only</div>
             </div>
           </div>`);
     }).join("");
@@ -443,7 +454,7 @@
 
     if (isPreviewMode) {
       statusEl.className = "form-status error";
-      statusEl.textContent = "Preview mode me order submit disabled hota hai.";
+      statusEl.textContent = "Order submission is disabled in preview mode.";
       return;
     }
 
@@ -538,7 +549,7 @@
       (msg ? `Message: ${msg}` : "");
 
     statusEl.className = "form-status success";
-    statusEl.textContent = "Order saved! Order details email ho rahi hain...";
+    statusEl.textContent = "Order saved! Your order details are being emailed...";
     submitBtn.disabled = false;
     submitBtn.textContent = "Submit Order & Send Email";
 
