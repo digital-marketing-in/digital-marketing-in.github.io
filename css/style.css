@@ -1243,3 +1243,15 @@ body.modal-open{overflow:hidden}
 .preview-head strong{min-width:0;overflow-wrap:anywhere}
 .preview-frame-wrap{min-height:0}
 .preview-frame-wrap iframe{max-width:100%}
+
+/* --- Mobile menu fix (19 Dec 21:14 screenshot): solid bg, hero ke upar --- */
+.navbar{position:sticky;top:0;z-index:1000}
+@media(max-width:768px){
+  .nav-links{background:#FFFFFF;z-index:1001;box-shadow:0 24px 48px rgba(15,33,67,.22);
+    border-bottom:2px solid var(--gold);padding:10px 16px 18px;gap:2px}
+  .nav-links li{border-bottom:1px solid #EEF2F9}
+  .nav-links li:last-child{border-bottom:none;padding-top:10px}
+  .nav-links a{display:block;padding:13px 8px;font-size:16px;color:var(--navy)}
+  .nav-links a.nav-cta{padding:13px 8px;text-align:center}
+}
+.hero-badge{color:var(--navy);background:#FFF7E0;border:1px solid rgba(166,126,38,.45)}

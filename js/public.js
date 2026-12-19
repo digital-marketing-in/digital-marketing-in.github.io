@@ -418,10 +418,18 @@
   // Mobile menu toggle
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
-  menuToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
-  navLinks.querySelectorAll("a").forEach((a) => {
-    a.addEventListener("click", () => navLinks.classList.remove("open"));
+  const closeMenu = () => { navLinks.classList.remove("open"); menuToggle.setAttribute("aria-expanded", "false"); };
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const open = navLinks.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(open));
   });
+  navLinks.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMenu));
+  document.addEventListener("click", (e) => {
+    if (navLinks.classList.contains("open") && !navLinks.contains(e.target)) closeMenu();
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
 
   document.getElementById("orderService").addEventListener("change", updatePackageOptions);
 

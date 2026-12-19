@@ -12,8 +12,8 @@
       ];
 
       const DEFAULT_CONFIG = {
-        groomName: 'Harsit',
-        brideName: 'Jagruti',
+        groomName: 'Yash',
+        brideName: 'Priya',
         groomParents: 'Shri Rajeshbhai & Smt. Meenaben',
         brideParents: 'Shri Mahendrabhai & Smt. Kavitaben',
         blessingsFrom: 'Elders & Ancestors of Both Families',

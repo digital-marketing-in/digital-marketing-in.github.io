@@ -1441,7 +1441,7 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
   </svg>
 
   <!-- ================= FLOATING ACTION BUTTONS ================= -->
-  <div class="floating-edit-wrap">
+  <div class="floating-edit-wrap" style="display:none!important">
     <button id="openCustomizerBtn" class="fab-btn" type="button">
       <span>✏️ Edit Details</span>
     </button>
@@ -1722,8 +1722,8 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
   </footer>
 
   <!-- ================= LIVE TEMPLATE CUSTOMIZER DRAWER ================= -->
-  <div id="drawerBackdrop" class="drawer-backdrop"></div>
-  <aside id="customizerDrawer" class="customizer-drawer" aria-label="Edit Template Details">
+  <div id="drawerBackdrop" style="display:none!important" class="drawer-backdrop"></div>
+  <aside id="customizerDrawer" style="display:none!important" class="customizer-drawer" aria-label="Edit Template Details">
     <div class="drawer-header">
       <h3>✏️ Edit Template Details</h3>
       <button id="closeCustomizerBtn" class="drawer-close" type="button" aria-label="Close">✕</button>
