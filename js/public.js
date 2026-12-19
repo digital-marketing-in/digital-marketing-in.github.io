@@ -69,7 +69,7 @@
       { file: "samples/standard.html", label: "Standard Sample", title: "Standard Wedding Invitation — Sample Preview", price: "₹800" }
     ],
     premium: [
-      { file: "samples/premium-shiv.html", label: "Premium Sample 1 — Shiv Parvati", title: "Premium Sample 1 — Shiv Parvati (Yash weds Priya)", price: "₹1,999" },
+      { file: "samples/premium-shiv.html", label: "Premium Sample 1 — Shiv Parvati", title: "Premium Sample 1 — Shiv Parvati", price: "₹1,999" },
       { file: "samples/premium.html", label: "Premium Sample 2 — Ram Mandir English", title: "Premium Sample 2 — Ram Mandir English", price: "₹1,999" }
     ]
   };
