@@ -62,9 +62,16 @@
 
   /* Wedding invitation samples (view-only live preview) */
   const WEDDING_SAMPLES = {
-    basic: { file: "samples/basic.html", title: "Basic Wedding Invitation — Sample Preview", price: "₹400" },
-    standard: { file: "samples/standard.html", title: "Standard Wedding Invitation — Sample Preview", price: "₹800" },
-    premium: { file: "samples/premium.html", title: "Premium Wedding Invitation — Sample Preview", price: "₹1,200" }
+    basic: [
+      { file: "samples/basic.html", label: "Basic Sample", title: "Basic Wedding Invitation — Sample Preview", price: "₹400" }
+    ],
+    standard: [
+      { file: "samples/standard.html", label: "Standard Sample", title: "Standard Wedding Invitation — Sample Preview", price: "₹800" }
+    ],
+    premium: [
+      { file: "samples/premium-shiv.html", label: "Premium Sample 1 — Shiv Parvati", title: "Premium Sample 1 — Shiv Parvati (Yash weds Priya)", price: "₹1,999" },
+      { file: "samples/premium.html", label: "Premium Sample 2 — Ram Mandir English", title: "Premium Sample 2 — Ram Mandir English", price: "₹1,999" }
+    ]
   };
 
   function renderAll() {
@@ -194,12 +201,12 @@
               data-package="${escapeHtml(p.name)} (${escapeHtml(p.price)})">
               Choose ${escapeHtml(p.name)}
             </button>
-            ${isWedding && WEDDING_SAMPLES[String(p.name || "").toLowerCase()] ? `
+            ${isWedding && WEDDING_SAMPLES[String(p.name || "").toLowerCase()] ? WEDDING_SAMPLES[String(p.name).toLowerCase()].map((s) => `
             <button type="button" class="btn btn-outline sample-preview-btn"
-              data-sample="${WEDDING_SAMPLES[String(p.name).toLowerCase()].file}"
-              data-sample-title="${escapeHtml(WEDDING_SAMPLES[String(p.name).toLowerCase()].title)}">
-              &#9654; Live Preview Dekho
-            </button>
+              data-sample="${s.file}"
+              data-sample-title="${escapeHtml(s.title)}">
+              &#9654; Live Preview — ${escapeHtml(s.label)}
+            </button>`).join("") + `
             <div class="sample-note">Sample sirf dekhne ke liye hai</div>` : ""}
           </div>
         `;
@@ -270,27 +277,26 @@
   }
 
   function renderDemos() {
-    const sampleCards = Object.keys(WEDDING_SAMPLES).map((key) => {
-      const s = WEDDING_SAMPLES[key];
+    const sampleCards = Object.keys(WEDDING_SAMPLES).flatMap((key) => {
       const label = key.charAt(0).toUpperCase() + key.slice(1);
-      return `
+      return WEDDING_SAMPLES[key].map((s) => `
           <div class="demo-card">
-            <div class="demo-thumb"><div class="demo-placeholder"><span>Wedding Invitation</span><div>${label} Sample</div></div></div>
+            <div class="demo-thumb"><div class="demo-placeholder"><span>Wedding Invitation</span><div>${escapeHtml(s.label)}</div></div></div>
             <div class="demo-body">
               <div class="demo-cat">${label} Plan — ${s.price}</div>
-              <h3>${label} Wedding Invitation Sample</h3>
+              <h3>${escapeHtml(s.label)}</h3>
               <button type="button" class="btn btn-gold sample-preview-btn"
                 data-sample="${s.file}" data-sample-title="${escapeHtml(s.title)}">
                 &#9654; Live Preview Dekho
               </button>
               <div class="sample-note">Sample sirf dekhne ke liye hai</div>
             </div>
-          </div>`;
+          </div>`);
     }).join("");
 
     const visibleDemos = (state.demos || [])
       .filter((d) => d.is_visible !== false && d.demo_url && d.demo_url !== "#order" &&
-        !/samples\/(basic|standard|premium)\.html/.test(d.demo_url))
+        !/samples\/(basic|standard|premium|premium-shiv)\.html/.test(d.demo_url))
       .sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
 
     const extraCards = visibleDemos

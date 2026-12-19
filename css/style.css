@@ -1223,3 +1223,23 @@ body.modal-open{overflow:hidden}
   .floating-email span{display:none}
   .floating-email{width:56px;height:56px;padding:0;justify-content:center}
 }
+
+/* --- Contrast fixes (19 Dec night): light bg par dark readable text --- */
+.excel-box{color:var(--navy)}
+.excel-box p{color:#3D4E6B}
+.excel-tag{color:var(--navy)}
+.excel-warning{background:#FFF3D6;color:#7A5B12;border-left-color:var(--gold-dark)}
+.excel-price-label{color:var(--gold-dark)}
+.demo-placeholder{color:var(--navy)}
+.demo-placeholder span{color:var(--gold-dark);border-color:rgba(166,126,38,.65);background:rgba(255,255,255,.65)}
+.btn-gold{color:#241A02}
+.plan-badge{color:#241A02}
+.section-kicker{color:#8A6D1F}
+.hero-points{color:#3D4E6B}
+.sample-note{color:#4A5A74}
+/* Preview modal phone par crop na ho */
+.preview-modal{padding:12px}
+.preview-dialog{width:min(480px,calc(100vw - 24px));max-width:calc(100vw - 24px);min-width:0}
+.preview-head strong{min-width:0;overflow-wrap:anywhere}
+.preview-frame-wrap{min-height:0}
+.preview-frame-wrap iframe{max-width:100%}
