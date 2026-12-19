@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Marketing — Wedding Invitation, Shop Website & Excel Service</title>
+  <meta name="theme-color" content="#050507" />
+  <meta name="description" content="Digital Marketing: Wedding Invitation Website, Shop Website aur Excel Service — ek hi jagah." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Preview mode ribbon (only visible when opened inside Admin Preview) -->
+  <div id="previewRibbon" class="preview-ribbon">
+    LIVE PREVIEW MODE — Ye changes abhi publish nahi hue hain
+  </div>
+
+  <!-- Optional Offer Banner (controlled from Admin Panel) -->
+  <div id="offerBanner" class="offer-banner" style="display:none;">
+    <span>OFFER:</span> <strong id="offerBannerText"></strong>
+  </div>
+
+  <!-- Navigation Bar (Zero Admin Links) -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" id="navBrand">
+        <span class="brand-monogram" id="navMonogram">D</span>
+        <img id="navLogo" class="brand-logo" alt="Brand Logo" style="display:none;" />
+        <span id="navBrandName">Digital Marketing</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#wedding-plans">Wedding Plans</a></li>
+        <li><a href="#shop-plans">Shop Plans</a></li>
+        <li><a href="#excel-service">Excel Service</a></li>
+        <li><a href="#demos">Demos</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#order" class="nav-cta">Order Now</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          <span id="heroBrandBadge">Digital Marketing</span>
+        </div>
+        <h1 id="heroTitle">Modern Digital Solutions for Your Wedding, Shop &amp; Business</h1>
+        <p class="hero-tagline" id="heroSubtitle">
+          Wedding Invitation, Shop Website aur Excel Service — ek hi jagah.
+        </p>
+        <div class="rotating-line" aria-hidden="true">Premium <span id="rotatingWord">Wedding Invitation</span><span class="rotating-caret"></span></div>
+        <div class="hero-actions">
+          <a href="#order" class="btn btn-primary" id="heroCtaBtn">Order Now</a>
+          <a href="#" class="btn btn-email" id="heroEmailBtn" target="_blank" rel="noopener">
+            Email par Baat Karo
+          </a>
+        </div>
+        <div class="hero-points">
+          <span>&#10003; Mobile-Friendly Design</span>
+          <span>&#10003; Fast Email Delivery</span>
+          <span>&#10003; Clear Pricing</span>
+        </div>
+      </div>
+
+      <div class="hero-visual" id="heroVisual">
+        <img id="heroImage" alt="Digital Marketing" style="display:none;" />
+        <div class="hero-fallback-card" id="heroFallback">
+          <div class="gold-line"></div>
+          <h3 id="heroFallbackTitle">Digital Marketing</h3>
+          <p id="heroFallbackTagline">Wedding Invitation, Shop Website aur Excel Service — ek hi jagah</p>
+          <div class="hero-mini-pills">
+            <div class="hero-mini-pill">
+              <span>Wedding Invitation Website</span>
+              <strong>From ₹400</strong>
+            </div>
+            <div class="hero-mini-pill">
+              <span>Shop Website</span>
+              <strong>From ₹999</strong>
+            </div>
+            <div class="hero-mini-pill">
+              <span>Excel Service</span>
+              <strong>Quote on Email</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track">
+    <span>Wedding Invitation Website</span><span class="marquee-dot">&#10022;</span>
+    <span>Shop Website</span><span class="marquee-dot">&#10022;</span>
+    <span>Excel Dashboard</span><span class="marquee-dot">&#10022;</span>
+    <span>Data Cleaning</span><span class="marquee-dot">&#10022;</span>
+    <span>Email Order</span><span class="marquee-dot">&#10022;</span>
+    <span>Wedding Invitation Website</span><span class="marquee-dot">&#10022;</span>
+    <span>Shop Website</span><span class="marquee-dot">&#10022;</span>
+    <span>Excel Dashboard</span><span class="marquee-dot">&#10022;</span>
+    <span>Data Cleaning</span><span class="marquee-dot">&#10022;</span>
+    <span>Email Order</span><span class="marquee-dot">&#10022;</span>
+  </div></div>
+
+  <!-- Services Overview -->
+  <section id="services" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Our Services</span>
+        <h2>Everything You Need in One Place</h2>
+        <p>Simple, clean, and mobile-ready digital services for families, local shops, and businesses.</p>
+      </div>
+      <div class="grid-3" id="servicesGrid"></div>
+    </div>
+  </section>
+
+  <!-- Wedding Invitation Pricing -->
+  <section id="wedding-plans" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Wedding Invitation Website</span>
+        <h2>Wedding Invitation Price Plans</h2>
+        <p>Share your digital wedding card easily on WhatsApp with photos, map location, and countdown.</p>
+      </div>
+      <div class="grid-3" id="weddingPlansGrid"></div>
+    </div>
+  </section>
+
+  <!-- Shop Website Pricing -->
+  <section id="shop-plans" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Shop Website</span>
+        <h2>Shop Website Price Plans</h2>
+        <p>Give your local shop a clean online presence so customers can check products and order on WhatsApp.</p>
+      </div>
+      <div class="grid-3" id="shopPlansGrid"></div>
+    </div>
+  </section>
+
+  <!-- Dynamic Extra Service Plans (if owner adds custom services & plans later) -->
+  <div id="extraServicePlansContainer"></div>
+
+  <!-- Excel Service Detail -->
+  <section id="excel-service" class="section section-alt">
+    <div class="container">
+      <div class="excel-box">
+        <div>
+          <span class="section-kicker" style="color: var(--gold);">Business &amp; Office Work</span>
+          <h2 id="excelTitle">Excel Service</h2>
+          <p id="excelSubtitle">Clean, organized and accurate Excel work for your shop, office, or business reporting.</p>
+          <div class="excel-tags" id="excelFeatures"></div>
+          <div class="excel-warning" id="excelNote">VBA Macros ka kaam nahi hota (No VBA Macros).</div>
+        </div>
+        <div class="excel-cta-panel">
+          <div class="excel-price-label" id="excelPriceText">Price ke liye Email par detail bhejo</div>
+          <a href="#" id="excelEmailBtn" class="btn btn-email" style="width:100%;" target="_blank" rel="noopener">
+            Send Excel Details on Email
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demos Section -->
+  <section id="demos" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Work Samples</span>
+        <h2>Live Demos</h2>
+        <p>Check sample layouts for Wedding Invitations, Shop Websites, and Excel Dashboards.</p>
+      </div>
+      <div class="grid-3" id="demosGrid"></div>
+    </div>
+  </section>
+
+  <!-- How It Works (3 Steps) -->
+  <section id="how-it-works" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Simple Process</span>
+        <h2>How It Works (3 Easy Steps)</h2>
+        <p>No technical knowledge needed. We handle everything smoothly on Email.</p>
+      </div>
+      <div class="grid-3">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Choose Plan &amp; Send Details</h3>
+          <p>Select your service and fill out the order form below, or email us directly with your photos and text.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Review Live Preview</h3>
+          <p>We create your website or Excel file and send a preview so you can check every detail and request changes.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Final Delivery</h3>
+          <p>Once you approve the preview, we deliver your ready-to-share website link or completed Excel file right away.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Common Questions</span>
+        <h2>Frequently Asked Questions</h2>
+        <p>Quick answers before you place your order.</p>
+      </div>
+      <div class="faq-list" id="faqList"></div>
+    </div>
+  </section>
+
+  <!-- Order Form Section -->
+  <section id="order" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Place Your Order</span>
+        <h2>Order Form</h2>
+        <p>Fill your details below. On submit, your order is saved, its details are emailed to us, and your email app opens with the same details.</p>
+      </div>
+
+      <div class="order-wrapper">
+        <form id="orderForm" novalidate>
+          <!-- Honeypot field for anti-spam protection -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="websiteUrl">Leave this blank</label>
+            <input type="text" id="websiteUrl" name="websiteUrl" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="customerName">Your Name *</label>
+              <input type="text" id="customerName" required maxlength="100" placeholder="Enter your full name" />
+            </div>
+            <div class="form-group">
+              <label for="customerMobile">Mobile Number *</label>
+              <input type="tel" id="customerMobile" required maxlength="15" placeholder="10-digit mobile number" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="customerEmail">Your Email (reply ke liye)</label>
+            <input type="email" id="customerEmail" maxlength="120" placeholder="you@example.com" />
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="orderService">Select Service *</label>
+              <select id="orderService" required></select>
+            </div>
+            <div class="form-group">
+              <label for="orderPackage">Select Package *</label>
+              <select id="orderPackage" required></select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="orderMessage">Message / Requirement</label>
+            <textarea id="orderMessage" rows="4" maxlength="1000" placeholder="Share wedding date, shop name, or Excel requirement..."></textarea>
+          </div>
+
+          <button type="submit" id="orderSubmitBtn" class="btn btn-gold" style="width:100%;">
+            Submit Order &amp; Send Email
+          </button>
+
+          <div id="orderStatus" class="form-status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer (Zero Admin Links) -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand" id="footerBrand">Digital Marketing</div>
+          <div id="footerTagline" style="font-size:14px; opacity:0.85;">Wedding Invitation, Shop Website aur Excel Service — ek hi jagah</div>
+        </div>
+        <div class="footer-links">
+          <a href="#services">Services</a>
+          <a href="#wedding-plans">Wedding Plans</a>
+          <a href="#shop-plans">Shop Plans</a>
+          <a href="#excel-service">Excel Service</a>
+          <a href="#demos">Demos</a>
+          <a href="#order">Order Now</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span id="footerText">© 2026 Digital Marketing. All rights reserved.</span>
+        <span id="footerEmail">Email: gopalsolanki769897@gmail.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Always-Visible Floating Email Button -->
+  <a href="#" id="floatingEmailBtn" class="floating-email" aria-label="Email par order karo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path></svg><span>Email</span>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/defaults.js"></script>
+  <script src="js/public.js"></script>
+  <script src="js/motion.js"></script>
+</body>
+</html>
