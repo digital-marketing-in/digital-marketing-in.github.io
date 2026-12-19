@@ -31,7 +31,7 @@
       var span = document.createElement("span");
       span.className = "hero-word";
       span.textContent = word;
-      span.style.animationDelay = (i * 90) + "ms";
+      span.style.animationDelay = (i * 120) + "ms, " + (1100 + i * 160) + "ms, 0ms";
       heroTitle.appendChild(span);
       heroTitle.appendChild(document.createTextNode(" "));
     });
@@ -47,7 +47,7 @@
   /* ---------- Rotating service word ---------- */
   var rotating = document.getElementById("rotatingWord");
   if (rotating && !reduced) {
-    var services = ["Wedding Invitation", "Shop Website", "Excel Dashboard", "Data Cleaning"];
+    var services = ["Wedding Invitation", "Shop Website", "Excel Service"];
     var idx = 0;
     setInterval(function () {
       rotating.classList.remove("flip-in");
@@ -58,7 +58,7 @@
         rotating.classList.remove("flip-out");
         rotating.classList.add("flip-in");
       }, 340);
-    }, 2600);
+    }, 2000);
   }
 
   /* ---------- Scroll reveal with stagger ---------- */
@@ -108,7 +108,7 @@
       if (!match) return;
       el.dataset.counted = "1";
       var target = parseInt(match[1], 10);
-      var start = null, duration = 1100;
+      var start = null, duration = 1500;
       function step(ts) {
         if (!start) start = ts;
         var p = Math.min((ts - start) / duration, 1);

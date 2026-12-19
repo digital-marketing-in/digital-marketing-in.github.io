@@ -1255,3 +1255,114 @@ body.modal-open{overflow:hidden}
   .nav-links a.nav-cta{padding:13px 8px;text-align:center}
 }
 .hero-badge{color:var(--navy);background:#FFF7E0;border:1px solid rgba(166,126,38,.45)}
+
+/* ============================================================
+   VISIBLE ANIMATION LAYER v4 (19 Dec 21:30) — phone par bina
+   hover/touch ke saaf dikhne wale effects. Root cause fix:
+   purane effects one-time/hover-only/bahut slow the.
+   ============================================================ */
+/* Animated gradient blobs background me slow move */
+body::before,body::after{content:"";position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(10px)}
+body::before{width:420px;height:420px;top:-140px;right:-140px;
+  background:radial-gradient(circle,rgba(200,155,60,.34),rgba(200,155,60,0) 68%);
+  animation:blobMoveA 13s ease-in-out infinite alternate}
+body::after{width:460px;height:460px;bottom:-180px;left:-170px;
+  background:radial-gradient(circle,rgba(29,58,115,.26),rgba(29,58,115,0) 68%);
+  animation:blobMoveB 16s ease-in-out infinite alternate}
+@keyframes blobMoveA{from{transform:translate(0,0) scale(1)}to{transform:translate(-90px,120px) scale(1.25)}}
+@keyframes blobMoveB{from{transform:translate(0,0) scale(1.15)}to{transform:translate(110px,-110px) scale(.95)}}
+.hero,.section,.footer,.marquee{position:relative;z-index:1}
+.navbar{z-index:1000}
+
+/* Hero heading: word-by-word 3D rise + continuous wave + shine loop */
+.hero h1 .hero-word{
+  background:linear-gradient(100deg,var(--navy) 5%,var(--gold-dark) 38%,#E9C766 50%,var(--navy-light) 68%,var(--navy) 95%);
+  background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:wordRise .95s var(--ease-out) both,wordWave 3s ease-in-out infinite alternate,titleSheen 3.6s linear infinite}
+@keyframes wordRise{from{opacity:0;transform:translateY(46px) rotateX(85deg) scale(.9)}to{opacity:1;transform:translateY(0) rotateX(0) scale(1)}}
+@keyframes wordWave{from{transform:translateY(0) rotate(0deg)}to{transform:translateY(-7px) rotate(-1.2deg)}}
+@keyframes titleSheen{from{background-position:0% 0}to{background-position:260% 0}}
+.hero-badge{animation:fadeUp .8s var(--ease-out) both,badgeFloat 3.4s ease-in-out 1s infinite alternate}
+@keyframes badgeFloat{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+.hero-points span{display:inline-block;animation:pointIn .8s var(--ease-out) both}
+.hero-points span:nth-child(2){animation-delay:.7s}
+.hero-points span:nth-child(3){animation-delay:.9s}
+@keyframes pointIn{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* Rotating service word: bada, pill, saaf flip */
+.rotating-line{font-size:19px;min-height:42px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#rotatingWord{background:linear-gradient(120deg,#FFF3D6,var(--gold-soft));border:1.5px solid rgba(200,155,60,.65);
+  padding:5px 16px;border-radius:999px;box-shadow:0 10px 24px rgba(200,155,60,.28);font-size:19px}
+#rotatingWord.flip-out{animation:flipOut .32s ease-in both}
+#rotatingWord.flip-in{animation:flipIn .5s var(--ease-out) both}
+@keyframes flipOut{to{opacity:0;transform:translateY(-18px) rotateX(80deg) scale(.92)}}
+@keyframes flipIn{from{opacity:0;transform:translateY(20px) rotateX(-80deg) scale(.92)}to{opacity:1;transform:translateY(0) rotateX(0) scale(1)}}
+
+/* Hero card continuous 3D float + chips upar-neeche */
+.hero-visual{animation:heroFloat 4.6s ease-in-out infinite;transform-style:preserve-3d}
+@keyframes heroFloat{0%,100%{transform:translateY(0) rotateX(3deg) rotateY(-5deg)}
+  50%{transform:translateY(-18px) rotateX(-3deg) rotateY(5deg)}}
+.hero-fallback-card{animation:cardSheen 5s ease-in-out infinite alternate}
+@keyframes cardSheen{from{box-shadow:0 24px 55px rgba(15,33,67,.14)}to{box-shadow:0 34px 70px rgba(200,155,60,.34)}}
+.float-chip{box-shadow:0 16px 34px rgba(15,33,67,.20)}
+.chip-a{animation:chipFloat 3.2s ease-in-out infinite}
+.chip-b{animation:chipFloat 3.8s .5s ease-in-out infinite}
+.chip-c{animation:chipFloat 3.5s 1s ease-in-out infinite}
+@keyframes chipFloat{0%,100%{margin-top:0;rotate:-1.5deg}50%{margin-top:-16px;rotate:1.5deg}}
+.hero-mini-pill{animation:pillIn .8s var(--ease-out) both}
+.hero-mini-pill:nth-child(2){animation-delay:.35s}
+.hero-mini-pill:nth-child(3){animation-delay:.55s}
+.hero-mini-pill:nth-child(4){animation-delay:.75s}
+@keyframes pillIn{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:translateX(0)}}
+
+/* Marquee: navy strip, tez, saaf chalta hua */
+.marquee{background:linear-gradient(90deg,var(--navy),var(--navy-light),var(--navy));border:none;padding:14px 0}
+.marquee-track{color:#FFFFFF;font-size:16px;animation:marqueeMove 15s linear infinite}
+.marquee-dot{color:#F6E27A;font-size:18px}
+
+/* Buttons shine sweep loop (hover ke bina bhi) */
+.btn::after{animation:btnShine 2.9s ease-in-out infinite}
+@keyframes btnShine{0%{left:-85%}45%,100%{left:135%}}
+.btn-primary,.btn-gold,.btn-email{animation:btnGlow 2.9s ease-in-out infinite alternate}
+@keyframes btnGlow{from{filter:brightness(1)}to{filter:brightness(1.12)}}
+
+/* Cards glow border animation loop */
+.service-card,.pricing-card,.demo-card,.step-card{animation:cardGlow 3.6s ease-in-out infinite alternate}
+.pricing-card:nth-child(2),.service-card:nth-child(2),.demo-card:nth-child(2),.step-card:nth-child(2){animation-delay:.6s}
+.pricing-card:nth-child(3),.service-card:nth-child(3),.demo-card:nth-child(3),.step-card:nth-child(3){animation-delay:1.2s}
+@keyframes cardGlow{from{border-color:var(--border);box-shadow:var(--shadow-sm)}
+  to{border-color:rgba(200,155,60,.75);box-shadow:0 22px 48px rgba(200,155,60,.26)}}
+.service-icon,.step-num{animation:iconBob 3s ease-in-out infinite alternate}
+.service-card:nth-child(2) .service-icon,.step-card:nth-child(2) .step-num{animation-delay:.5s}
+.service-card:nth-child(3) .service-icon,.step-card:nth-child(3) .step-num{animation-delay:1s}
+@keyframes iconBob{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-7px) rotate(4deg) scale(1.06)}}
+.plan-price{display:inline-block;animation:pricePulse 2.6s ease-in-out infinite alternate}
+@keyframes pricePulse{from{transform:scale(1)}to{transform:scale(1.05)}}
+.plan-badge{animation:badgeBob 2.4s ease-in-out infinite}
+@keyframes badgeBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+
+/* Section headings underline grow + kicker pulse */
+.section-header h2::after{width:110px;height:5px;transform:scaleX(.25);transform-origin:center;
+  transition:transform 1.1s var(--ease-out) .25s;animation:lineSheen 2.8s linear infinite}
+.section-header.in-view h2::after{transform:scaleX(1)}
+@keyframes lineSheen{from{background-position:0% 0}to{background-position:200% 0}}
+.section-kicker{display:inline-block;animation:kickerPulse 2.8s ease-in-out infinite alternate}
+@keyframes kickerPulse{from{letter-spacing:2.4px;opacity:.85}to{letter-spacing:3.6px;opacity:1}}
+
+/* Scroll reveal aur strong 3D, fail-safe ke saath */
+.reveal{opacity:0;transform:perspective(1000px) translateY(58px) rotateX(14deg) scale(.955)}
+.reveal.reveal-zoom{transform:perspective(1000px) translateY(40px) scale(.90)}
+.reveal.in-view{opacity:1;transform:perspective(1000px) translateY(0) rotateX(0) scale(1);
+  transition:opacity .95s var(--ease-out),transform .95s var(--ease-out);transition-delay:var(--reveal-delay,0ms)}
+.faq-item{transition:border-color .4s,box-shadow .4s}
+.faq-item:hover{border-color:rgba(200,155,60,.65);box-shadow:0 16px 36px rgba(200,155,60,.18)}
+.floating-email{animation:emailPulse 2.2s ease-in-out infinite,emailBob 3s ease-in-out infinite alternate}
+@keyframes emailBob{from{translate:0 0}to{translate:0 -7px}}
+.brand-monogram{animation:monogramFloat 3s ease-in-out infinite}
+@keyframes monogramFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-4px) rotate(4deg)}}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal,.hero h1 .hero-word{opacity:1!important;transform:none!important}
+  .section-header h2::after{transform:scaleX(1)}
+}

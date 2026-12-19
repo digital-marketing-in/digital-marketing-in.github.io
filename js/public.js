@@ -121,7 +121,10 @@
     }
 
     // Hero
-    document.getElementById("heroTitle").textContent = s.hero_title;
+    const heroTitleEl = document.getElementById("heroTitle");
+    if (heroTitleEl.textContent.trim().replace(/\s+/g, " ") !== String(s.hero_title || "").trim()) {
+      heroTitleEl.textContent = s.hero_title;
+    }
     document.getElementById("heroSubtitle").textContent = s.hero_subtitle || s.tagline;
     document.getElementById("heroCtaBtn").textContent = s.hero_cta_text || "Order Now";
     document.getElementById("heroFallbackTitle").textContent = s.brand_name;
