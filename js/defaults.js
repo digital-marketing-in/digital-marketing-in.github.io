@@ -29,8 +29,8 @@ window.GDS_DEFAULTS = {
       "Sales Report"
     ],
     footer_text: "© 2026 Digital Marketing. All rights reserved.",
-    color_bg: "#050507",
-    color_navy: "#11131A",
+    color_bg: "#FFFFFF",
+    color_navy: "#0F2143",
     color_gold: "#D4AF37"
   },
   services: [
@@ -169,28 +169,28 @@ window.GDS_DEFAULTS = {
   demos: [
     {
       id: "demo-1",
-      title: "Wedding Invitation Website Demo",
+      title: "Basic Wedding Invitation Sample",
       category: "Wedding Invitation",
       image_url: "",
-      demo_url: "#order",
+      demo_url: "samples/basic.html",
       is_visible: true,
       sort_order: 1
     },
     {
       id: "demo-2",
-      title: "Local Shop Website Demo",
-      category: "Shop Website",
+      title: "Standard Wedding Invitation Sample",
+      category: "Wedding Invitation",
       image_url: "",
-      demo_url: "#order",
+      demo_url: "samples/standard.html",
       is_visible: true,
       sort_order: 2
     },
     {
       id: "demo-3",
-      title: "Sales & Business Excel Dashboard Demo",
-      category: "Excel Service",
+      title: "Premium Wedding Invitation Sample",
+      category: "Wedding Invitation",
       image_url: "",
-      demo_url: "#order",
+      demo_url: "samples/premium.html",
       is_visible: true,
       sort_order: 3
     }

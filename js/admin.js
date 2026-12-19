@@ -210,8 +210,8 @@
     document.getElementById("setOfferEnabled").checked = Boolean(s.offer_enabled);
     document.getElementById("setOfferText").value = s.offer_text || "";
 
-    document.getElementById("setColorBg").value = s.color_bg || "#050507";
-    document.getElementById("setColorNavy").value = s.color_navy || "#11131A";
+    document.getElementById("setColorBg").value = s.color_bg || "#FFFFFF";
+    document.getElementById("setColorNavy").value = s.color_navy || "#0F2143";
     document.getElementById("setColorGold").value = s.color_gold || "#D4AF37";
     document.getElementById("setFooterText").value = s.footer_text || "";
 

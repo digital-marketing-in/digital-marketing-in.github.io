@@ -63,8 +63,8 @@ CREATE TABLE IF NOT EXISTS public.site_settings (
   excel_note TEXT NOT NULL DEFAULT 'Note: VBA Macros work is not included.',
   excel_features JSONB NOT NULL DEFAULT '["Excel Dashboard", "Data Cleaning", "Data Entry", "Formulas & Functions", "Pivot Table", "Charts & Graphs", "Sales Report"]'::jsonb,
   footer_text TEXT NOT NULL DEFAULT '© 2026 Digital Marketing. All rights reserved.',
-  color_bg TEXT NOT NULL DEFAULT '#050507',
-  color_navy TEXT NOT NULL DEFAULT '#11131A',
+  color_bg TEXT NOT NULL DEFAULT '#FFFFFF',
+  color_navy TEXT NOT NULL DEFAULT '#0F2143',
   color_gold TEXT NOT NULL DEFAULT '#D4AF37',
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );

@@ -548,73 +548,9 @@ body {
   }
 }
 
-/* ============================================================
-   BLACK PREMIUM ADMIN THEME + MOTION (19 Dec 2026)
-   ============================================================ */
-:root {
-  --bg: #050507; --card: #101016; --navy: #11131A; --navy-light: #1B1E29;
-  --gold: #D4AF37; --gold-dark: #B8912A; --text: #F4EFE3; --muted: #A8A29A;
-  --border: rgba(212,175,55,0.20); --radius: 16px;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-}
-body {
-  background:
-    radial-gradient(820px 460px at 90% -5%, rgba(212,175,55,.13), transparent 60%),
-    radial-gradient(700px 440px at -10% 40%, rgba(88,80,236,.10), transparent 60%),
-    #050507;
-  color: var(--text);
-}
-::selection { background: var(--gold); color: #0A0A0A; }
-.auth-screen { background: radial-gradient(760px 480px at 80% 0%, rgba(212,175,55,.18), transparent 60%), #050507; }
-.auth-card, .card, .sidebar, .panel-section, .item-box, .order-card, .preview-header, .preview-body {
-  background: linear-gradient(160deg, rgba(255,255,255,.055), rgba(255,255,255,.018)) !important;
-  border: 1px solid var(--border); color: var(--text);
-  box-shadow: 0 22px 52px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.07);
-  backdrop-filter: blur(12px);
-}
-.auth-card { animation: adminFadeUp .8s var(--ease-out) both; border-top: 4px solid var(--gold); }
-@keyframes adminFadeUp { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: translateY(0); } }
-.auth-card h1, .card-header, .item-title-tag { color: #FFF8E6 !important; }
-.auth-badge { background: rgba(212,175,55,.12); color: #FFEFA8; border: 1px solid rgba(212,175,55,.4); }
-.admin-topbar {
-  background: rgba(5,5,8,.82); backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(212,175,55,.35);
-}
-.sidebar { box-shadow: none; }
-.tab-btn {
-  color: #EDE6D2; background: transparent; border: 1px solid transparent;
-  transition: transform .3s var(--ease-out), background .3s, border-color .3s, color .3s;
-}
-.tab-btn:hover { transform: translateX(4px); color: var(--gold); background: rgba(212,175,55,.07); }
-.tab-btn.active {
-  background: linear-gradient(135deg, rgba(212,175,55,.22), rgba(212,175,55,.08)) !important;
-  color: #FFEFA8 !important; border-color: rgba(212,175,55,.5);
-}
-.panel-section { animation: adminFadeUp .55s var(--ease-out) both; }
-input, select, textarea {
-  background: rgba(0,0,0,.45) !important; color: #FFF8E6 !important;
-  border: 1.5px solid rgba(212,175,55,.24) !important;
-  transition: border-color .3s, box-shadow .3s !important;
-}
-input::placeholder, textarea::placeholder { color: #7E7869 !important; }
-select option { background: #101016; color: #FFF8E6; }
-input:focus, select:focus, textarea:focus {
-  outline: none; border-color: var(--gold) !important;
-  box-shadow: 0 0 0 4px rgba(212,175,55,.14) !important;
-}
-label, .field label { color: #EDE6D2; }
-.hint, .order-meta { color: var(--muted) !important; }
-.btn { border-radius: 999px; transition: transform .3s var(--ease-out), box-shadow .3s; }
-.btn:hover { transform: translateY(-2px); }
-.btn:active { transform: translateY(1px) scale(.985); }
-.btn-gold, .btn-navy {
-  background: linear-gradient(135deg, #F6E27A, var(--gold) 55%, #9A7B24) !important;
-  color: #141005 !important; font-weight: 800; border: none !important;
-  box-shadow: 0 10px 26px rgba(212,175,55,.28);
-}
-.btn-outline { color: var(--gold) !important; border-color: rgba(212,175,55,.55) !important; background: transparent !important; }
-.btn-outline:hover { background: rgba(212,175,55,.12) !important; }
-.toast { background: #141005; color: #FFEFA8; border: 1px solid rgba(212,175,55,.55); }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
-}
+/* White professional admin polish (19 Dec 2026) */
+body{background:linear-gradient(180deg,#F3F6FB,#FFFFFF)}
+.auth-screen{background:radial-gradient(760px 480px at 80% 0%,rgba(200,155,60,.28),transparent 60%),linear-gradient(150deg,#0F2143,#1D3A73)}
+.card,.stat-card{box-shadow:0 14px 34px rgba(15,33,67,.09)}
+.btn-gold,.btn-primary{box-shadow:0 10px 24px rgba(15,33,67,.18)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}

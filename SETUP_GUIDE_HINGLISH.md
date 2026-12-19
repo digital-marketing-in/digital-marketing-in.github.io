@@ -1,7 +1,7 @@
 # Digital Marketing — Complete Setup Guide (Simple Hinglish)
 
 > **Black Premium Version (19 Dec 2026):** Puri website + admin panel ab black + gold premium theme me hai, smooth motion animation, hero text animation, rotating service word, scroll par card reveal aur price count-up ke saath. Contact ab sirf Gmail hai (owner ka number website me kahin nahi hai), aur order ki detail Gmail par bhejne ka system Step 7 me hai.
-> Agar Supabase pehle hi purani file se setup kar chuke ho, to admin panel ke color settings me Background `#050507`, Navy `#11131A`, Gold `#D4AF37` karke Save & Publish kar do, warna purana safed rang dikhega.
+> Agar Supabase pehle hi purani file se setup kar chuke ho, to admin panel ke color settings me Background `#FFFFFF`, Navy `#0F2143`, Gold `#C89B3C` karke Save & Publish kar do, warna purana kala rang dikhega.
 
 Ye folder aapki puri chalne wali website + Owner Admin Panel + Supabase Backend Security files ka complete package hai.
 
