@@ -484,6 +484,14 @@ BEGIN
   END IF;
 END $$;
 
+
+-- API PERMISSIONS (RLS policies above decide who can actually read/write)
+GRANT SELECT ON public.site_settings, public.services, public.plans, public.demos, public.faqs TO anon, authenticated;
+GRANT INSERT, UPDATE, DELETE ON public.site_settings, public.services, public.plans, public.demos, public.faqs TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.orders, public.site_backups TO authenticated;
+GRANT SELECT ON public.admin_users TO authenticated;
+GRANT EXECUTE ON FUNCTION public.verify_is_owner() TO authenticated;
+
 -- ============================================================================
 -- FINAL STEP (RUN AFTER CREATING YOUR OWNER USER IN AUTHENTICATION -> USERS):
 -- Replace 'YOUR_OWNER_EMAIL@gmail.com' below with your real email and run:
