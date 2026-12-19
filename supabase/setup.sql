@@ -453,7 +453,7 @@ BEGIN
     INSERT INTO public.plans (service_slug, name, price, badge, features, is_popular, sort_order) VALUES
       ('wedding', 'Basic', '₹400', '', '["1-page wedding invitation", "Couple name & photo", "Wedding date & venue details", "Google Map location link", "Live wedding countdown timer"]'::jsonb, false, 1),
       ('wedding', 'Standard', '₹800', 'Most Popular', '["Everything in Basic plan", "All wedding events schedule", "Couple photo gallery", "Background wedding music", "Direct WhatsApp RSVP button"]'::jsonb, true, 2),
-      ('wedding', 'Premium', '₹1,200', 'Best Value', '["Everything in Standard plan", "Premium design & smooth animations", "Couple love story section", "Family members names section", "Save-the-date Calendar button"]'::jsonb, false, 3),
+      ('wedding', 'Premium', '₹1,999', 'Best Value', '["Everything in Standard plan", "Premium design & smooth animations", "Couple love story section", "Family members names section", "Save-the-date Calendar button"]'::jsonb, false, 3),
       ('shop', 'Basic', '₹999', '', '["1-page professional shop website", "Shop photos & intro", "Opening hours & timing", "Google Map shop location", "Direct Call & WhatsApp buttons"]'::jsonb, false, 4),
       ('shop', 'Standard', '₹1,999', 'Most Popular', '["Everything in Basic plan", "Products & services list", "Shop photo gallery", "Clear price list section"]'::jsonb, true, 5),
       ('shop', 'Premium', '₹2,999', 'Complete Shop', '["Everything in Standard plan", "Full categorized product catalog", "Direct WhatsApp order form", "Priority mobile optimization"]'::jsonb, false, 6);

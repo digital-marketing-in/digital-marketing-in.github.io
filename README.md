@@ -2,7 +2,7 @@
 
 Professional black + gold premium website for:
 
-- **Wedding Invitation Website** — Basic ₹400 / Standard ₹800 / Premium ₹1,200
+- **Wedding Invitation Website** — Basic ₹400 / Standard ₹800 / Premium ₹1,999
 - **Shop Website** — Basic ₹999 / Standard ₹1,999 / Premium ₹2,999
 - **Excel Service** — Dashboard, Data Cleaning, Data Entry, Formulas, Pivot Table, Charts
 

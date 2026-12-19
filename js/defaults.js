@@ -104,7 +104,7 @@ window.GDS_DEFAULTS = {
       id: "plan-w3",
       service_slug: "wedding",
       name: "Premium",
-      price: "₹1,200",
+      price: "₹1,999",
       badge: "Best Value",
       features: [
         "Everything in Standard",
