@@ -44,12 +44,28 @@
     return icons[iconName] || "&#10024;";
   }
 
+  function isDarkColor(hex) {
+    const m = String(hex || "").trim().match(/^#?([0-9a-f]{6})$/i);
+    if (!m) return false;
+    const n = parseInt(m[1], 16);
+    const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    return (0.299 * r + 0.587 * g + 0.114 * b) < 60;
+  }
+
   function applyThemeColors(s) {
     const root = document.documentElement;
-    if (s.color_bg) root.style.setProperty("--bg", s.color_bg);
-    if (s.color_navy) root.style.setProperty("--navy", s.color_navy);
+    /* White professional theme: purane black DB colors ignore karo */
+    root.style.setProperty("--bg", s.color_bg && !isDarkColor(s.color_bg) ? s.color_bg : "#FFFFFF");
+    root.style.setProperty("--navy", s.color_navy && !isDarkColor(s.color_navy) ? s.color_navy : "#0F2143");
     if (s.color_gold) root.style.setProperty("--gold", s.color_gold);
   }
+
+  /* Wedding invitation samples (view-only live preview) */
+  const WEDDING_SAMPLES = {
+    basic: { file: "samples/basic.html", title: "Basic Wedding Invitation — Sample Preview", price: "₹400" },
+    standard: { file: "samples/standard.html", title: "Standard Wedding Invitation — Sample Preview", price: "₹800" },
+    premium: { file: "samples/premium.html", title: "Premium Wedding Invitation — Sample Preview", price: "₹1,200" }
+  };
 
   function renderAll() {
     const s = state.settings || window.GDS_DEFAULTS.settings;
@@ -160,7 +176,7 @@
       .join("");
   }
 
-  function renderPlanCards(plans, serviceTitle) {
+  function renderPlanCards(plans, serviceTitle, isWedding) {
     return plans
       .map((p) => {
         const feats = Array.isArray(p.features) ? p.features : [];
@@ -178,6 +194,13 @@
               data-package="${escapeHtml(p.name)} (${escapeHtml(p.price)})">
               Choose ${escapeHtml(p.name)}
             </button>
+            ${isWedding && WEDDING_SAMPLES[String(p.name || "").toLowerCase()] ? `
+            <button type="button" class="btn btn-outline sample-preview-btn"
+              data-sample="${WEDDING_SAMPLES[String(p.name).toLowerCase()].file}"
+              data-sample-title="${escapeHtml(WEDDING_SAMPLES[String(p.name).toLowerCase()].title)}">
+              &#9654; Live Preview Dekho
+            </button>
+            <div class="sample-note">Sample sirf dekhne ke liye hai</div>` : ""}
           </div>
         `;
       })
@@ -192,7 +215,7 @@
     const weddingPlans = allPlans.filter((p) => p.service_slug === "wedding");
     const shopPlans = allPlans.filter((p) => p.service_slug === "shop");
 
-    document.getElementById("weddingPlansGrid").innerHTML = renderPlanCards(weddingPlans, "Wedding Invitation Website");
+    document.getElementById("weddingPlansGrid").innerHTML = renderPlanCards(weddingPlans, "Wedding Invitation Website", true);
     document.getElementById("shopPlansGrid").innerHTML = renderPlanCards(shopPlans, "Shop Website");
 
     // Any extra custom services added by owner from Admin Panel
@@ -247,30 +270,50 @@
   }
 
   function renderDemos() {
+    const sampleCards = Object.keys(WEDDING_SAMPLES).map((key) => {
+      const s = WEDDING_SAMPLES[key];
+      const label = key.charAt(0).toUpperCase() + key.slice(1);
+      return `
+          <div class="demo-card">
+            <div class="demo-thumb"><div class="demo-placeholder"><span>Wedding Invitation</span><div>${label} Sample</div></div></div>
+            <div class="demo-body">
+              <div class="demo-cat">${label} Plan — ${s.price}</div>
+              <h3>${label} Wedding Invitation Sample</h3>
+              <button type="button" class="btn btn-gold sample-preview-btn"
+                data-sample="${s.file}" data-sample-title="${escapeHtml(s.title)}">
+                &#9654; Live Preview Dekho
+              </button>
+              <div class="sample-note">Sample sirf dekhne ke liye hai</div>
+            </div>
+          </div>`;
+    }).join("");
+
     const visibleDemos = (state.demos || [])
-      .filter((d) => d.is_visible !== false)
+      .filter((d) => d.is_visible !== false && d.demo_url && d.demo_url !== "#order" &&
+        !/samples\/(basic|standard|premium)\.html/.test(d.demo_url))
       .sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
 
-    document.getElementById("demosGrid").innerHTML = visibleDemos
+    const extraCards = visibleDemos
       .map((d) => {
         const thumb = d.image_url
           ? `<img src="${escapeHtml(d.image_url)}" alt="${escapeHtml(d.title)}" loading="lazy" />`
           : `<div class="demo-placeholder"><span>${escapeHtml(d.category)}</span><div>${escapeHtml(d.title)}</div></div>`;
-        const isExternal = d.demo_url && /^https?:\/\//i.test(d.demo_url);
-        const linkAttr = isExternal ? `href="${escapeHtml(d.demo_url)}" target="_blank" rel="noopener"` : `href="#order"`;
-        const linkText = isExternal ? "View Live Demo &rarr;" : "Request Sample on Email &rarr;";
+        const isExternal = /^https?:\/\//i.test(d.demo_url);
+        const linkAttr = isExternal ? `href="${escapeHtml(d.demo_url)}" target="_blank" rel="noopener"` : `href="${escapeHtml(d.demo_url)}"`;
         return `
           <div class="demo-card">
             <div class="demo-thumb">${thumb}</div>
             <div class="demo-body">
               <div class="demo-cat">${escapeHtml(d.category)}</div>
               <h3>${escapeHtml(d.title)}</h3>
-              <a ${linkAttr} class="btn btn-outline" style="padding:10px 14px; font-size:14px;">${linkText}</a>
+              <a ${linkAttr} class="btn btn-outline" style="padding:10px 14px; font-size:14px;">View Live Demo &rarr;</a>
             </div>
           </div>
         `;
       })
       .join("");
+
+    document.getElementById("demosGrid").innerHTML = sampleCards + extraCards;
   }
 
   function renderFaqs() {

@@ -1,4 +1,4 @@
-/* Digital Marketing — Black Premium motion layer (19 Dec 2026)
+/* Digital Marketing — White Professional 3D motion layer (19 Dec 2026)
    Smooth reveal, hero text animation, rotating service word,
    price count-up, card glow/tilt and scroll progress.
    Does not touch admin login, database or order logic. */
@@ -122,7 +122,7 @@
 
   /* ---------- Card glow follows cursor + gentle tilt ---------- */
   function armCards() {
-    if (!finePointer || reduced) return;
+    if (reduced) return;
     document.querySelectorAll(".service-card,.pricing-card,.demo-card,.step-card").forEach(function (card) {
       if (card.dataset.tiltArmed) return;
       card.dataset.tiltArmed = "1";
@@ -134,15 +134,90 @@
         card.style.setProperty("--my", (y * 100) + "%");
         if (card.classList.contains("in-view") || !card.classList.contains("reveal")) {
           card.style.transform =
-            "translateY(-8px) perspective(900px) rotateX(" + ((0.5 - y) * 5).toFixed(2) +
-            "deg) rotateY(" + ((x - 0.5) * 5).toFixed(2) + "deg)";
+            "translateY(-9px) perspective(950px) rotateX(" + ((0.5 - y) * 9).toFixed(2) +
+            "deg) rotateY(" + ((x - 0.5) * 9).toFixed(2) + "deg)";
         }
       });
       card.addEventListener("pointerleave", function () { card.style.transform = ""; });
     });
   }
 
-  function armAll() { armReveal(); armCards(); }
+
+  /* ---------- Hero 3D parallax (mouse + touch) ---------- */
+  var heroVisual = document.getElementById("heroVisual");
+  if (heroVisual && !reduced) {
+    var heroSection = document.querySelector(".hero");
+    function heroTilt(clientX, clientY) {
+      var r = heroVisual.getBoundingClientRect();
+      var x = (clientX - r.left) / r.width - 0.5;
+      var y = (clientY - r.top) / r.height - 0.5;
+      heroVisual.style.animation = "none";
+      heroVisual.style.transform =
+        "perspective(1100px) rotateX(" + (-y * 10).toFixed(2) + "deg) rotateY(" +
+        (x * 12).toFixed(2) + "deg) translateY(-4px)";
+    }
+    if (heroSection) {
+      heroSection.addEventListener("pointermove", function (e) { heroTilt(e.clientX, e.clientY); }, { passive: true });
+      heroSection.addEventListener("pointerleave", function () {
+        heroVisual.style.transform = ""; heroVisual.style.animation = "";
+      });
+    }
+  }
+
+  /* ---------- Sample Live Preview modal (view-only) ---------- */
+  var modal = document.getElementById("previewModal");
+  var frame = document.getElementById("previewFrame");
+  var previewTitle = document.getElementById("previewTitle");
+  function openPreview(file, title) {
+    if (!modal || !frame) return;
+    previewTitle.textContent = title || "Sample Preview";
+    frame.src = file; /* lazy: sirf click par load hota hai */
+    modal.classList.add("open");
+    document.body.classList.add("modal-open");
+  }
+  function closePreview() {
+    if (!modal || !frame) return;
+    modal.classList.remove("open");
+    document.body.classList.remove("modal-open");
+    frame.src = "about:blank";
+  }
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest("[data-sample]") : null;
+    if (btn) {
+      e.preventDefault();
+      openPreview(btn.getAttribute("data-sample"), btn.getAttribute("data-sample-title"));
+      return;
+    }
+    if (e.target === modal) closePreview();
+  });
+  var closeBtn = document.getElementById("previewClose");
+  if (closeBtn) closeBtn.addEventListener("click", closePreview);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closePreview();
+  });
+  if (modal) {
+    ["contextmenu", "selectstart", "dragstart"].forEach(function (ev) {
+      modal.addEventListener(ev, function (e) { e.preventDefault(); }, { capture: true });
+    });
+  }
+
+  /* Fail-safe: IntersectionObserver na chale to bhi content dikhe */
+  function checkReveal() {
+    document.querySelectorAll(".reveal:not(.in-view)").forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.92 && r.bottom > 0) {
+        el.classList.add("in-view");
+        countUpPrices(el);
+      }
+    });
+  }
+  window.addEventListener("scroll", checkReveal, { passive: true });
+  window.addEventListener("resize", checkReveal);
+  setTimeout(checkReveal, 350);
+  setTimeout(checkReveal, 1400);
+  setInterval(checkReveal, 900);
+
+  function armAll() { armReveal(); armCards(); checkReveal(); }
   armAll();
   /* Dynamic grids (services/plans/demos/FAQ) render after load and on
      admin preview updates: re-arm whenever the page content changes. */

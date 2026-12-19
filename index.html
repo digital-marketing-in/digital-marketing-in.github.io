@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Digital Marketing — Wedding Invitation, Shop Website & Excel Service</title>
-  <meta name="theme-color" content="#050507" />
+  <meta name="theme-color" content="#FFFFFF" />
   <meta name="description" content="Digital Marketing: Wedding Invitation Website, Shop Website aur Excel Service — ek hi jagah." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -78,6 +78,9 @@
       </div>
 
       <div class="hero-visual" id="heroVisual">
+        <span class="float-chip chip-a"><span class="chip-dot"></span>3D Animation</span>
+        <span class="float-chip chip-b"><span class="chip-dot"></span>Live Preview</span>
+        <span class="float-chip chip-c"><span class="chip-dot"></span>Mobile Friendly</span>
         <img id="heroImage" alt="Digital Marketing" style="display:none;" />
         <div class="hero-fallback-card" id="heroFallback">
           <div class="gold-line"></div>
@@ -180,8 +183,8 @@
     <div class="container">
       <div class="section-header">
         <span class="section-kicker">Work Samples</span>
-        <h2>Live Demos</h2>
-        <p>Check sample layouts for Wedding Invitations, Shop Websites, and Excel Dashboards.</p>
+        <h2>Wedding Invitation Live Samples</h2>
+        <p>Basic, Standard aur Premium — teeno samples ka Live Preview yahin dekho. Sample sirf dekhne ke liye hai.</p>
       </div>
       <div class="grid-3" id="demosGrid"></div>
     </div>
@@ -312,6 +315,28 @@
   <!-- Always-Visible Floating Email Button -->
   <a href="#" id="floatingEmailBtn" class="floating-email" aria-label="Email par order karo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path></svg><span>Email</span>
   </a>
+
+
+  <!-- Sample Live Preview Modal (view-only, protected) -->
+  <div class="preview-modal" id="previewModal" role="dialog" aria-modal="true" aria-label="Sample live preview">
+    <div class="preview-dialog">
+      <div class="preview-head">
+        <strong id="previewTitle">Sample Preview</strong>
+        <span class="preview-tag">SAMPLE</span>
+        <button type="button" class="preview-close" id="previewClose" aria-label="Preview band karo">&#10005;</button>
+      </div>
+      <div class="preview-frame-wrap">
+        <iframe id="previewFrame" title="Wedding invitation sample preview" sandbox="allow-scripts" loading="lazy"></iframe>
+        <div class="preview-watermark" aria-hidden="true">
+          <span style="top:12%;left:6%">SAMPLE</span>
+          <span style="top:38%;left:44%">SAMPLE</span>
+          <span style="top:64%;left:10%">SAMPLE</span>
+          <span style="top:86%;left:48%">SAMPLE</span>
+        </div>
+      </div>
+      <div class="preview-foot">Ye sirf sample preview hai — aapke naam, photo aur date ke saath aisa hi banega. Order ke liye neeche form bharo.</div>
+    </div>
+  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js"></script>
